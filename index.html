@@ -212,7 +212,7 @@ h3{font-size:21px;font-weight:600}
 /* O nás, hodnoty, tým */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .values{display:flex;flex-wrap:wrap;align-items:center}
-.val{width:184px;aspect-ratio:1;border-radius:50%;border:1.5px solid var(--ink-2);background:var(--paper);display:grid;place-items:center;text-align:center;padding:22px;font:600 16px/1.25 var(--f-head);position:relative}
+.val{width:184px;aspect-ratio:1;border-radius:50%;border:1.5px solid var(--ink-2);background:var(--paper);display:grid;place-items:center;text-align:center;padding:22px 32px;font:600 16px/1.25 var(--f-head);position:relative}   /* boční odsazení > překryv kruhů, text nezajede pod sousední kruh */
 .val+.val{margin-left:-28px}
 .val.missing{border-style:dashed;background:repeating-linear-gradient(-45deg,transparent 0 9px,rgba(0,0,0,.045) 9px 10px),var(--block);font:600 11px/1.3 var(--f-mono);color:var(--ink-2)}
 .team-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:48px}
@@ -258,6 +258,11 @@ h3{font-size:21px;font-weight:600}
 .acc-grid ul.list li{padding:7px 0;border-bottom:1px solid var(--line-2);font-size:15px}
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .acc.missing{border-style:dashed;background:transparent}
+.acc-intro{font:300 17px/1.55 var(--f-body);max-width:60ch}   /* popis kategorie od klienta (25. 11.) */
+.acc-grid > .gallery{align-self:start}   /* fotky nahoře, i když je text vlevo delší */
+.acc-grid ul.types li{padding:12px 0}
+.acc-grid ul.types b{display:block;font:600 15.5px/1.3 var(--f-head)}
+.acc-grid ul.types span{display:block;margin-top:4px;font-size:14px;line-height:1.5;color:var(--ink-2)}
 .grp{scroll-margin-top:120px}
 .grp-head{display:flex;align-items:center;gap:14px;margin-bottom:24px}
 
@@ -371,10 +376,11 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
 .about3-story{margin-top:22px;max-width:520px;font:300 clamp(16px,1.5cqi,19px)/1.5 var(--f-body);color:var(--on-photo-2)}
 .about3 .link{display:inline-block;margin-top:22px;color:var(--on-photo)}
 .about3-vals{padding:clamp(40px,5cqi,72px) var(--gutter) clamp(64px,8cqi,104px)}
-.vals3{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.vals3{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
 .vals3 li{border-top:2px solid var(--ink);padding-top:18px}
 .vals3 h3{font:600 clamp(20px,2cqi,24px)/1.15 var(--f-head);letter-spacing:-.02em}
 .vals3 h3+.ph{margin-top:10px}
+.vals3 h3+p{margin-top:10px;font-size:15px;line-height:1.5;color:var(--ink-2)}
 @container site (max-width:760px){
   .about3-photo{min-height:560px}
   .about3-in{padding-top:72px}
@@ -618,7 +624,7 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
   </section>
 
   <section class="s logos" data-label="HP-03 Loga klientů">
-    <div class="logos-head"><p class="kicker">Pracovali jsme pro</p><a class="link" href="#/reference">Reference →</a></div>
+    <div class="logos-head"><p class="kicker">Důvěřují nám</p><a class="link" href="#/reference">Reference →</a></div>
     <div class="marquee big"><div class="track">
       <span class="logo-big">Samsung</span><span class="logo-big">Setos</span><span class="logo-big">Bonveno</span><span class="logo-big">Jíša</span><span class="logo-big">Albi</span><span class="logo-big">Just</span>
       <span class="logo-big" aria-hidden="true">Samsung</span><span class="logo-big" aria-hidden="true">Setos</span><span class="logo-big" aria-hidden="true">Bonveno</span><span class="logo-big" aria-hidden="true">Jíša</span><span class="logo-big" aria-hidden="true">Albi</span><span class="logo-big" aria-hidden="true">Just</span>
@@ -688,16 +694,17 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
       <p class="photo-label">Na fotce: tým v&nbsp;kanceláři v&nbsp;Karlíně</p>
       <div class="about3-in">
         <h2>Jsme Happy Production.</h2>
-        <p class="about3-sub">Vaše eventovka v&nbsp;srdci Karlína.</p>
-        <p class="about3-story">Náš tým tvoří energičtí a&nbsp;přátelští lidé, kteří mají rádi výzvy. Svou práci děláme profesionálně, s&nbsp;úsměvem a&nbsp;radostí.</p>
+        <p class="about3-sub">Eventová agentura, která dělá věci s&nbsp;radostí.</p>
+        <p class="about3-story">Happy Production vznikla v&nbsp;roce 2018 s&nbsp;jednoduchou myšlenkou: organizovat eventy tak, aby na ně lidé rádi vzpomínali. Jsme tým lidí, které jejich práce baví.</p>
         <a class="link" href="#/o-nas">Poznejte nás →</a>
       </div>
     </div>
     <div class="about3-vals">
       <ul class="vals3">
-        <li><h3>Přátelský a&nbsp;vstřícný přístup</h3><div class="ph txt line"><span>Jedna věta, co to pro klienta znamená</span></div></li>
-        <li><div class="ph txt line"><b>Hodnota</b><span>Jedna věta, co to pro klienta znamená</span></div></li>
-        <li><div class="ph txt line"><b>Hodnota</b><span>Jedna věta, co to pro klienta znamená</span></div></li>
+        <li><h3>Přátelský a&nbsp;vstřícný přístup</h3><p>Věříme, že skvělý event začíná skvělou spoluprací. Nasloucháme vašim představám, komunikujeme otevřeně a&nbsp;hledáme řešení, která dávají smysl.</p></li>
+        <li><h3>Profesionalita a&nbsp;spolehlivost</h3><p>Za každým povedeným eventem je spousta příprav. Hlídáme termíny, rozpočty i&nbsp;detaily a&nbsp;můžete se spolehnout, že na nic důležitého nezapomeneme.</p></li>
+        <li><h3>Kreativita a&nbsp;flexibilita</h3><p>Každý event je jiný a&nbsp;my nemáme rádi univerzální řešení. Přicházíme s&nbsp;nápady, hledáme nové možnosti a&nbsp;dokážeme reagovat i&nbsp;na nečekané situace.</p></li>
+        <li><h3>Radost z&nbsp;toho, co&nbsp;děláme</h3><p>Práce nás baví a&nbsp;je to na ní vidět. Pozitivní energii přenášíme do spolupráce i&nbsp;samotných eventů. Protože když nás baví přípravy, o&nbsp;to větší radost mají naši klienti z&nbsp;výsledku.</p></li>
       </ul>
     </div>
   </section>
@@ -750,9 +757,9 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
       <button type="button" class="acc-h" aria-expanded="false"><span class="acc-title">Firemní eventy</span><span class="acc-sub">Teambuilding · Vánoční večírky · Zaměstnanecké porady · Firemní zájezdy · Eventy pro klienty</span><span class="acc-ico" aria-hidden="true">+</span></button>
       <div class="acc-b"><div class="acc-grid">
         <div>
-          <div class="ph txt"><span>Krátký popis kategorie, 2–3 věty: pro koho, co zajistíte, typický rozsah.</span></div>
+          <p class="acc-intro">Eventy, které stmelují tým a&nbsp;zlepšují atmosféru ve firmě. Připravíme program na míru vašim lidem a&nbsp;rozpočtu a&nbsp;postaráme se o&nbsp;organizaci od nápadu po závěrečný přípitek. Ať jde o&nbsp;dvacet kolegů, nebo celou společnost.</p>
           <h4>Typy eventů</h4>
-          <ul class="list"><li>Teambuilding</li><li>Vánoční večírky</li><li>Zaměstnanecké porady</li><li>Firemní zájezdy</li><li>Eventy pro klienty</li></ul>
+          <ul class="list types"><li><b>Teambuilding</b><span>Aktivity na míru od týmových výzev a&nbsp;adrenalinových zážitků po znalostní hry nebo tematické formáty, třeba v&nbsp;duchu Survivoru. Program přizpůsobíme velikosti týmu, rozpočtu i&nbsp;tomu, čeho chcete dosáhnout, ať už jde o&nbsp;lepší komunikaci, nebo prostě o&nbsp;společně strávený čas. Zajistíme místo, dopravu, catering i&nbsp;vedení aktivit. Tým se stmelí v&nbsp;uvolněné atmosféře a&nbsp;odnese si společné zážitky.</span></li><li><b>Vánoční večírky</b><span>Postaráme se o&nbsp;místo, koncept, hudbu, výzdobu i&nbsp;občerstvení, ať chcete klasický večírek, nebo tematický. Podle přání přidáme soutěže, karaoke nebo kulinářský zážitek, který lidi zabaví a&nbsp;spojí. Pohlídáme program i&nbsp;časový průběh večera. Vánoční čas si zaslouží pořádnou oslavu.</span></li><li><b>Zaměstnanecké porady</b><span>Setkání celé firmy s&nbsp;promyšlenou logistikou: výběr místa, catering, technika i&nbsp;zázemí. Zajistíme, aby všechno fungovalo od registrace po závěrečné slovo vedení. Po poradě může navázat společná večeře nebo sportovní program, aby se lidé v&nbsp;klidu potkali i&nbsp;neformálně. Je to příležitost, jak firmu sjednotit.</span></li><li><b>Firemní zájezdy</b><span>Motivační cesty pro zaměstnance i&nbsp;obchodní zástupce poskládané podle vašeho rozpočtu. Vybereme destinaci, dopravu, ubytování i&nbsp;program, který bude sedět týmu. Zahraniční výjezd může být odměnou za dobré výsledky i&nbsp;startem do nové sezóny. Je to odměna pro ty, kdo si ji zaslouží, a&nbsp;motivace do dalších výkonů.</span></li><li><b>Eventy pro klienty</b><span>Poděkujte klientům netradičně, třeba koncertem, společným kurzem vaření nebo exkluzivním večerem jen pro ně. Vymyslíme event, který bude sedět k&nbsp;vaší značce i&nbsp;k&nbsp;vašim klientům. Postaráme se o&nbsp;pozvánky, místo, program i&nbsp;všechny detaily. Vaši klienti se budou cítit výjimečně a&nbsp;vy získáte další důvod, proč s&nbsp;vámi zůstat.</span></li></ul>
           <div class="btns"><a class="cta" href="#/kontakt?typ=firemni-eventy">Poptat firemní event</a></div>
         </div>
         <div class="gallery">
@@ -766,9 +773,9 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
       <button type="button" class="acc-h" aria-expanded="false"><span class="acc-title">Konference a&nbsp;business eventy</span><span class="acc-sub">Služební cesty · Konference · Veletrhy · Semináře a&nbsp;workshopy · Business snídaně</span><span class="acc-ico" aria-hidden="true">+</span></button>
       <div class="acc-b"><div class="acc-grid">
         <div>
-          <div class="ph txt"><span>Krátký popis kategorie, 2–3 věty: pro koho, co zajistíte, typický rozsah.</span></div>
+          <p class="acc-intro">Pro firmy, které chtějí event, na kterém všechno funguje. Zajistíme místo, techniku, program i&nbsp;zázemí pro účastníky, od menších workshopů po konference pro stovky lidí v&nbsp;celé České republice. Vy se soustředíte na obsah, my na to, aby běžel bez zádrhelů.</p>
           <h4>Typy eventů</h4>
-          <ul class="list"><li>Služební cesty</li><li>Konference</li><li>Veletrhy</li><li>Semináře a&nbsp;workshopy</li><li>Business snídaně</li></ul>
+          <ul class="list types"><li><b>Služební cesty</b><span>Zařídíme dopravu, ubytování s&nbsp;pracovním zázemím i&nbsp;prostory pro jednání, ať už cestujete v&nbsp;rámci republiky, nebo do zahraničí. Pohlídáme návaznost spojů, rezervace i&nbsp;harmonogram, aby se nic nezadrhlo. Vaši lidé se tak mohou plně soustředit na obchodní jednání. Pokud chcete, přidáme i&nbsp;volnočasový program pro lepší atmosféru cesty.</span></li><li><b>Konference</b><span>Od výběru místa a&nbsp;techniky přes tlumočníky a&nbsp;doprovodný program až po tištěné materiály a&nbsp;propagaci eventu. Postaráme se o&nbsp;registrace, hostesky, catering i&nbsp;hladký průběh na místě. Nabízíme i&nbsp;netradiční formáty, třeba 3D prezentace a&nbsp;videomapping, které dají vašemu eventu výrazný rukopis. Konferenci dotáhneme do posledního detailu.</span></li><li><b>Veletrhy</b><span>Pomůžeme s&nbsp;účastí na veletrhu od přihlášení a&nbsp;návrhu stánku po jeho zajištění na místě. Vyrobíme propagační a&nbsp;tištěné materiály podle velikosti expozice a&nbsp;zajistíme hostesky, které zaujmou návštěvníky. Vy se věnujete obchodním kontaktům, my celé logistice okolo. Váš stánek bude vidět a&nbsp;lidé si ho zapamatují.</span></li><li><b>Semináře a&nbsp;workshopy</b><span>Připravíme je podle vašich potřeb a&nbsp;pohlídáme to, co rozhoduje o&nbsp;účasti: správného lektora, vhodný termín i&nbsp;místo. Zajistíme techniku, materiály pro účastníky i&nbsp;občerstvení, ať už jde o&nbsp;menší skupinu, nebo velké školení. Účastníci tak odejdou s&nbsp;konkrétním přínosem a&nbsp;dobrým pocitem z&nbsp;organizace.</span></li><li><b>Business snídaně</b><span>Neformální setkání pro navazování kontaktů a&nbsp;obchodních příležitostí. Uspořádáme ji ve vaší firmě, nebo v&nbsp;restauraci či kavárně, která bude sedět k&nbsp;atmosféře eventu. Postaráme se o&nbsp;výběr menu, pozvánky i&nbsp;program, třeba krátkou prezentaci hosta. Dobrá káva a&nbsp;příjemné prostředí otevřou dveře k&nbsp;dalším obchodům.</span></li></ul>
           <div class="btns"><a class="cta" href="#/kontakt?typ=konference-a-business-eventy">Poptat business event</a></div>
         </div>
         <div class="gallery">
@@ -786,9 +793,9 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
       <button type="button" class="acc-h" aria-expanded="false"><span class="acc-title">Oslavy</span><span class="acc-sub">Narozeniny · Baby shower · Venkovní party · Výročí · Křtiny</span><span class="acc-ico" aria-hidden="true">+</span></button>
       <div class="acc-b"><div class="acc-grid">
         <div>
-          <div class="ph txt"><span>Krátký popis kategorie, 2–3 věty: co všechno zajistíte, od jak malé oslavy.</span></div>
+          <p class="acc-intro">Narozeniny, křtiny nebo výročí, připravíme oslavu přesně v&nbsp;tom duchu, jaký si přejete. Postaráme se o&nbsp;místo, občerstvení, výzdobu i&nbsp;program, aby si ji užili hosté i&nbsp;vy. Od malého posezení po velkou party.</p>
           <h4>Typy eventů</h4>
-          <ul class="list"><li>Narozeniny</li><li>Baby shower</li><li>Venkovní party</li><li>Výročí</li><li>Křtiny</li></ul>
+          <ul class="list types"><li><b>Narozeniny</b><span>Tematická i&nbsp;klasická oslava, uvnitř i&nbsp;venku, pro dospělé i&nbsp;pro děti. Zajistíme místo, výzdobu, catering, hudbu i&nbsp;zábavný program, ať už jde o&nbsp;velkou párty, nebo komorní setkání s&nbsp;nejbližšími. Vymyslíme koncept, který bude sedět k&nbsp;oslavenci, a&nbsp;postaráme se o&nbsp;to, aby všechno proběhlo hladce. Každý rok si zaslouží oslavit.</span></li><li><b>Baby shower</b><span>Oslava pro nastávající rodiče, na kterou budou rádi vzpomínat. Připravíme pozvánky, výzdobu v&nbsp;zvoleném tématu, občerstvení i&nbsp;příjemnou atmosféru, včetně her a&nbsp;drobných programů pro hosty. Na přání doplníme i&nbsp;gender reveal, aby okamžik odhalení pohlaví miminka byl opravdu výjimečný. Vy se můžete soustředit na to, že se těšíte.</span></li><li><b>Venkovní party</b><span>Zahradní oslava, piknik nebo party pod širým nebem, kde hlavní roli hraje pohoda. Vyřešíme rozložení prostoru, posezení, osvětlení i&nbsp;občerstvení a&nbsp;připravíme plán B pro případ deště. K&nbsp;tomu přidáme výzdobu a&nbsp;program, který hosty zabaví. Místo hlídání grilu tak můžete být se svými hosty.</span></li><li><b>Výročí</b><span>Svatební i&nbsp;jiná důležitá výročí, firemní jubilea nebo osobní milníky oslavíme podle vašeho přání. Můžeme oživit atmosféru svatebního dne, vrátit se na místo, kde všechno začalo, nebo připravit překvapení, které bude jen vaše. Zařídíme místo, program i&nbsp;všechny detaily, aby oslava měla ten správný rozměr. Ať je výročí malé, nebo kulaté, zaslouží si být zapamatováno.</span></li><li><b>Křtiny</b><span>Tradiční chvíle si žádá dobrou přípravu. Zorganizujeme křtiny pro menší i&nbsp;větší okruh hostů, od výběru místa a&nbsp;cateringu po výzdobu a&nbsp;doprovodný program. Postaráme se o&nbsp;to, aby celý den plynul v&nbsp;klidu a&nbsp;bez zbytečného stresu. Rodina se tak může soustředit na to nejdůležitější.</span></li></ul>
           <div class="btns"><a class="cta" href="#/kontakt?typ=oslavy">Poptat oslavu</a></div>
         </div>
         <div class="gallery">
@@ -802,10 +809,12 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
       <button type="button" class="acc-h" aria-expanded="false"><span class="acc-title">Svatby</span><span class="acc-sub">Rozlučka se svobodou · Zásnuby · Svatba · Svatební cesta</span><span class="acc-ico" aria-hidden="true">+</span></button>
       <div class="acc-b"><div class="acc-grid">
         <div>
-          <div class="ph txt"><span>Krátký popis kategorie, 2–3 věty: jak s&nbsp;páry pracujete, koordinace ve svatební den.</span></div>
+          <p class="acc-intro">Od zásnub po svatební cestu, doprovodíme vás celou cestou k&nbsp;„ano“. Zvládneme jednotlivé momenty i&nbsp;kompletní organizaci a&nbsp;vždycky pracujeme s&nbsp;tím, co si přejete vy. S&nbsp;námi si užijete přípravy stejně jako samotný den.</p>
           <h4>Typy eventů</h4>
-          <ul class="list"><li>Rozlučka se svobodou</li><li>Zásnuby</li><li>Svatba</li><li>Svatební cesta</li></ul>
-          <div class="ph txt" style="margin-top:20px"><span>Svatební balíčky (např. PREMIUM: kompletní příprava svatby) a&nbsp;co obsahují</span></div>
+          <ul class="list types"><li><b>Rozlučka se svobodou</b><span>Večer plný smíchu, plavba lodí, víkend mimo město nebo aktivní program, vymyslíme rozlučku přesně pro vás. Zajistíme místo, dopravu, program i&nbsp;doplňky, třeba tematické doplňky a&nbsp;společná trička s&nbsp;potiskem. Postaráme se, aby všechno klapalo a&nbsp;nikdo z&nbsp;družiček a&nbsp;svědků nemusel nic řešit. Vy jen dorazíte a&nbsp;užijete si to.</span></li><li><b>Zásnuby</b><span>Chcete ji nebo třeba i&nbsp;jeho překvapit? Naplánujeme žádost o&nbsp;ruku tak, aby byla osobní a&nbsp;nezapomenutelná, včetně místa, načasování a&nbsp;detailů. Pokud budete chtít, přidáme i&nbsp;oslavu s&nbsp;nejbližšími.</span></li><li><b>Svatba</b><span>Svatba má být hlavně o&nbsp;vás, my se postaráme, aby všechno klapalo. Vezmeme to celé, nebo jen ty části, u&nbsp;kterých se vám bude hodit pomoc. Ať už je vaše svatba malá a&nbsp;intimní, nebo velká a&nbsp;hlučná, dotáhneme ji do posledního detailu. Ve svatební den s&nbsp;vámi budou koordinátoři, kteří hlídají čas, dodavatele i&nbsp;detaily, takže si můžete užít každou minutu.</span></li><li><b>Svatební cesta</b><span>Po svatbě si zasloužíte vydechnout. Pomůžeme vám vybrat destinaci od horských chat až po exotické pláže. Zařídíme dopravu, ubytování i&nbsp;program, takže vám zbyde jen odpočinek.</span></li></ul>
+          <h4 class="js-balicky">Svatební balíčky</h4>
+          <p class="small">Každý pár má jiné představy o&nbsp;svém svatebním dni. Proto nabízíme různé úrovně svatebního servisu, od koordinace samotného svatebního dne až po kompletní organizaci svatby od prvního nápadu do posledního detailu.</p>
+          <ul class="list types"><li><b>Koordinace svatebního dne</b><span>Chcete si svatbu připravit sami, ale v&nbsp;její den si ji užít bez starostí? Postaráme se o&nbsp;koordinaci dodavatelů, harmonogram, komunikaci s&nbsp;hosty a&nbsp;hladký průběh celého dne. Vy si užíváte svůj okamžik, my hlídáme vše ostatní.</span></li><li><b>PREMIUM – kompletní příprava svatby</b><span>Chcete mít na plánování svatby spolehlivého partnera? S&nbsp;balíčkem PREMIUM vás provedeme celými přípravami. Pomůžeme s&nbsp;výběrem místa, dodavatelů, výzdoby, cateringu i&nbsp;programu. Váš svatební den pak koordinujeme tak, aby všechno proběhlo podle vašich představ.</span></li><li><b>Svatební konzultace</b><span>Máte část svatby naplánovanou a&nbsp;potřebujete poradit? Projdeme s&nbsp;vámi vaše představy, pomůžeme doladit detaily a&nbsp;doporučíme další postup.</span></li></ul>
           <div class="btns"><a class="cta" href="#/kontakt?typ=svatby">Poptat svatbu</a></div>
         </div>
         <div class="gallery">
@@ -815,10 +824,14 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
       </div></div>
     </div>
 
-    <div class="acc missing" id="acc-pujcovna">
-      <button type="button" class="acc-h" aria-expanded="false"><span class="acc-title">Půjčovna</span><span class="acc-sub">Co se půjčuje a&nbsp;za jakých podmínek</span><span class="acc-ico" aria-hidden="true">+</span></button>
+    <div class="acc" id="acc-pujcovna">
+      <button type="button" class="acc-h" aria-expanded="false"><span class="acc-title">Půjčovna</span><span class="acc-sub">Dekorace, hry i&nbsp;vybavení na party</span><span class="acc-ico" aria-hidden="true">+</span></button>
       <div class="acc-b"><div class="acc-grid">
-        <div class="ph txt"><span>Co se půjčuje, katalog nebo ceník a&nbsp;jak se objednává.</span></div>
+        <div>
+          <p class="acc-intro">Potřebujete na party něco extra? U&nbsp;nás si půjčíte vše od balonkových oblouků a&nbsp;LED svíček po čokoládovou fontánu nebo disco kouli. Stačí si vybrat, domluvit se s&nbsp;námi a&nbsp;vyzvednout v&nbsp;naší kanceláři, za vratnou kauci 1&nbsp;000&nbsp;Kč. Dekorace, hry i&nbsp;vybavení, které z&nbsp;každé oslavy udělají zážitek.</p>
+          <div class="ph txt" style="margin-top:20px"><span>Katalog vybavení: fotky, popis a&nbsp;cena (samostatná stránka)</span></div>
+          <div class="btns"><a class="cta" href="#/kontakt?typ=pujcovna">Poptat vybavení</a></div>
+        </div>
         <div class="gallery"><div class="ph img"><span>Fotky vybavení</span></div><div class="ph img"><span>Fotky vybavení</span></div></div>
       </div></div>
     </div>
@@ -831,7 +844,7 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
       <button type="button" class="acc-h" aria-expanded="false"><span class="acc-title">Reklamní materiál</span><span class="acc-sub">Reklamní předměty · Tiskoviny · Grafika</span><span class="acc-ico" aria-hidden="true">+</span></button>
       <div class="acc-b"><div class="acc-grid">
         <div>
-          <div class="ph txt"><span>Krátký popis kategorie, 2–3 věty: co vyrobíte, k&nbsp;jakým eventům, jak dlouho to trvá.</span></div>
+          <p class="acc-intro">Originální reklamní předměty, firemní tiskoviny a&nbsp;grafické materiály, které podpoří vaši značku i&nbsp;samotný event. Pomůžeme vám s&nbsp;návrhem, výběrem vhodných produktů i&nbsp;realizací. Od prvního nápadu až po hotový výsledek dbáme na kvalitu, kreativitu a&nbsp;jednotný vizuální styl.</p>
           <h4>Co zajistíme</h4>
           <ul class="list"><li>Reklamní předměty</li><li>Tiskoviny</li><li>Grafika</li></ul>
           <div class="btns"><a class="cta" href="#/kontakt?typ=reklamni-material">Poptat reklamní materiál</a></div>
@@ -892,7 +905,8 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
   </section>
 
   <section class="s logos" data-label="RF-05 Klienti">
-    <p class="kicker">Pracovali jsme pro</p>
+    <h2>Důvěřují nám</h2>
+    <p class="lead" style="margin-bottom:40px">Za našimi eventy stojí spolupráce s&nbsp;firmami, které nám svěřily organizaci důležitých setkání, konferencí i&nbsp;společenských událostí. Děkujeme za důvěru a&nbsp;možnost být součástí vašich eventů.</p>
     <div class="marquee big"><div class="track">
       <span class="logo-big">Samsung</span><span class="logo-big">Setos</span><span class="logo-big">Bonveno</span><span class="logo-big">Jíša</span><span class="logo-big">Albi</span><span class="logo-big">Just</span>
       <span class="logo-big" aria-hidden="true">Samsung</span><span class="logo-big" aria-hidden="true">Setos</span><span class="logo-big" aria-hidden="true">Bonveno</span><span class="logo-big" aria-hidden="true">Jíša</span><span class="logo-big" aria-hidden="true">Albi</span><span class="logo-big" aria-hidden="true">Just</span>
@@ -915,7 +929,7 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
   <section class="s intro" data-label="ON-02 Úvod">
     <p class="crumbs"><a href="#/">Úvod</a> / O&nbsp;nás</p>
     <h1 class="page-title">O&nbsp;nás</h1>
-    <p class="lead">Jsme Happy People. Eventová agentura v&nbsp;srdci Karlína.</p>
+    <p class="lead">Jsme Happy Production. Eventová agentura, která dělá věci s&nbsp;radostí.</p>
   </section>
 
   <section class="s" data-label="ON-03 Příběh">
@@ -924,9 +938,11 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
       <div>
         <h2>Jak to začalo</h2>
         <div class="story-txt">
-          <p>Jsme eventová agentura s&nbsp;dlouholetými zkušenostmi v&nbsp;marketingu a&nbsp;organizaci eventů. Náš tým tvoří energičtí a&nbsp;přátelští lidé, kteří mají rádi výzvy.</p>
-          <p>Svou práci děláme profesionálně, s&nbsp;úsměvem a&nbsp;radostí. Naším cílem je spokojený klient, zážitek, na který se nezapomíná, a&nbsp;kvalitně odvedená práce.</p>
-          <div class="ph txt line"><span>Od kdy fungujeme a&nbsp;proč Karlín</span></div>
+          <p>Happy Production vznikla v&nbsp;roce 2018 s&nbsp;jednoduchou myšlenkou: organizovat eventy tak, aby na ně lidé rádi vzpomínali. Od prvních realizací jsme postupně vyrostli v&nbsp;eventovou agenturu, která má za sebou více než 1&nbsp;000 eventů po celé České republice.</p>
+          <p>Jsme tým lidí, které jejich práce baví. Máme rádi nové nápady, výzvy i&nbsp;situace, kdy je potřeba najít řešení, na které ostatní ještě nepřišli. Zároveň víme, že za každým povedeným eventem stojí pečlivá příprava, zkušenosti a&nbsp;spousta detailů, které musí zapadnout na své místo.</p>
+          <p>Organizujeme malé komorní setkání pro 10 osob i&nbsp;víkendové konference pro 300 hostů. Každému projektu věnujeme stejnou pozornost, protože víme, že pro našeho klienta je právě ten jeho event tím nejdůležitějším.</p>
+          <p>Jsme Happy Production. Vy přicházíte s&nbsp;představou, my jí dáváme podobu. A&nbsp;společně vytváříme zážitky, ze kterých odcházíte happy.</p>
+          <div class="ph txt line"><span>Proč Karlín</span></div>
         </div>
       </div>
     </div>
@@ -949,8 +965,9 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
     <h2 style="margin-bottom:40px">Na čem si zakládáme</h2>
     <div class="values">
       <div class="val">Přátelský a&nbsp;vstřícný přístup</div>
-      <div class="val missing">Hodnota</div>
-      <div class="val missing">Hodnota</div>
+      <div class="val">Profesionalita a&nbsp;spolehlivost</div>
+      <div class="val">Kreativita a&nbsp;flexibilita</div>
+      <div class="val">Radost z&nbsp;toho, co&nbsp;děláme</div>
     </div>
   </section>
 
@@ -959,9 +976,9 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
     <p class="lead">Lidé, kteří stojí za Happy Production.</p>
     <div class="cards c4" style="margin-top:40px">
       <div class="member"><div class="ph img r34"><b>Fotka</b></div><p class="member-name">Petr Lízálek · <span class="ph-bar" title="role"></span></p><p class="member-line">Lidský šéf, který umí naslouchat potřebám klienta.</p></div>
-      <div class="member"><div class="ph img r34"><b>Fotka</b></div><div class="ph txt line"><b>Jméno · role</b></div><div class="ph txt line"><span>Jedna lidská věta</span></div></div>
-      <div class="member"><div class="ph img r34"><b>Fotka</b></div><div class="ph txt line"><b>Jméno · role</b></div><div class="ph txt line"><span>Jedna lidská věta</span></div></div>
-      <div class="member"><div class="ph img r34"><b>Fotka</b></div><div class="ph txt line"><b>Jméno · role</b></div><div class="ph txt line"><span>Jedna lidská věta</span></div></div>
+      <div class="member"><div class="ph img r34"><b>Fotka</b></div><p class="member-name">Petra Jelínková · <span class="ph-bar" title="role"></span></p><div class="ph txt line"><span>Jedna lidská věta</span></div></div>
+      <div class="member"><div class="ph img r34"><b>Fotka</b></div><p class="member-name">Barbova Marková · <span class="ph-bar" title="role"></span></p><div class="ph txt line"><span>Jedna lidská věta</span></div></div>
+      <div class="member"><div class="ph img r34"><b>Fotka</b></div><p class="member-name">Petra Melíšková · <span class="ph-bar" title="role"></span></p><div class="ph txt line"><span>Jedna lidská věta</span></div></div>
     </div>
   </section>
 
@@ -975,8 +992,8 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
 
   <section class="s intro" data-label="KO-02 Úvod">
     <p class="crumbs"><a href="#/">Úvod</a> / Kontakt</p>
-    <h1 class="page-title">Kontakt</h1>
-    <p class="lead">Napište nám, co plánujete. Čím víc toho víme, tím přesnější nabídku připravíme.</p>
+    <h1 class="page-title">Pojďme společně naplánovat váš&nbsp;event</h1>
+    <p class="lead">Máte nápad na firemní event, konferenci, svatbu nebo oslavu? Ozvěte se nám. Rádi si poslechneme vaše představy, probereme možnosti a&nbsp;navrhneme řešení na míru.</p>
   </section>
 
   <section class="s" data-label="KO-03 Poptávkový formulář">
@@ -1015,6 +1032,7 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
         <div class="field">
           <label for="f-rozpocet">Finanční rozpočet</label>
           <input id="f-rozpocet" type="text" name="rozpocet" placeholder="Vaše představa, klidně orientačně">
+          <p class="small">Můžete napsat konkrétní částku, rozmezí, případně napsat, že rozpočet zatím nemáte. Rozpočet je orientační a&nbsp;pomůže nám připravit nabídku, která bude odpovídat vašim možnostem.</p>
         </div>
         <div class="field full">
           <label for="f-popis">Krátký popis</label>
@@ -1037,16 +1055,29 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
           <ul class="contact-list">
             <li><a class="link" href="tel:+420602339569">+420&nbsp;602&nbsp;339&nbsp;569</a></li>
             <li><a class="link" href="mailto:info@happyproduction.cz">info@happyproduction.cz</a></li>
-            <li>Šaldova 419/16, Praha&nbsp;8&nbsp;–&nbsp;Karlín</li>
-            <li class="small">IČO: 07096976</li>
+            <li>Korespondenční adresa: Šaldova 419/16, 182&nbsp;00 Praha&nbsp;8&nbsp;–&nbsp;Karlín</li>
+            <li class="small">IČO: 07096976 · DIČ: CZ07096976</li>
           </ul>
-          <p class="small">Do 3&nbsp;pracovních dnů se vám ozveme, doptáme se na detaily a&nbsp;domluvíme, kdy dostanete nabídku.</p>
+          <p class="small">Působíme v&nbsp;Praze a&nbsp;eventy organizujeme po celé České republice.</p>
+          <p class="small">Většinou se vám ozveme do 3&nbsp;pracovních dnů, doptáme se na detaily a&nbsp;domluvíme, kdy dostanete nabídku.</p>
         </div>
         <div class="card">
-          <h3>Přijďte za námi do Karlína</h3>
-          <p>Na schůzku můžete přijít k&nbsp;nám do kanceláře. První schůzka je nezávazná a&nbsp;zdarma.</p>
+          <h3>První schůzka? Nezávazně a&nbsp;zdarma.</h3>
+          <p>Každý povedený event začíná dobrým rozhovorem. Na první schůzce si poslechneme vaše představy, probereme možnosti a&nbsp;společně zjistíme, jak by mohl váš event vypadat. Bez závazků a&nbsp;bez tlaku. Prostě se poznáme a&nbsp;zjistíme, jestli jsme na stejné vlně.</p>
         </div>
-        <div class="ph img r11"><b>Mapa</b><span>Šaldova 419/16, Praha&nbsp;8&nbsp;–&nbsp;Karlín</span></div>
+        <div class="card">
+          <h3>Zastavte se za námi v&nbsp;Karlíně</h3>
+          <p>Rádi vás přivítáme i&nbsp;osobně v&nbsp;naší kanceláři v&nbsp;pražském Karlíně. U&nbsp;dobré kávy můžeme probrat vaše představy, možnosti realizace i&nbsp;všechny detaily. Stačí se nám předem ozvat a&nbsp;domluvit si termín schůzky.</p>
+        </div>
+        <div class="card">
+          <h3>Kontaktní osoba</h3>
+          <ul class="contact-list"><li>Petr Lízálek</li><li><a class="link" href="mailto:petr@happyproduction.cz">petr@happyproduction.cz</a></li><li><a class="link" href="tel:+420602339569">+420&nbsp;602&nbsp;339&nbsp;569</a></li></ul>
+        </div>
+        <div class="card">
+          <h3>Fakturační údaje</h3>
+          <p class="small">Happy Production spol. s&nbsp;r.&nbsp;o.<br>Červnová 1055/14, 182&nbsp;00 Praha&nbsp;8<br>IČ: 07096976 · DIČ: CZ07096976</p>
+        </div>
+        <div class="ph img r11"><b>Mapa</b><span>Šaldova 419/16, 182&nbsp;00 Praha&nbsp;8&nbsp;–&nbsp;Karlín</span></div>
       </aside>
     </div>
   </section>
@@ -1059,12 +1090,12 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
 <main class="page" data-page="dekujeme" hidden>
   <div data-slot="header"></div>
   <section class="s" data-label="DK-02 Potvrzení">
-    <h1 class="page-title">Děkujeme, poptávka je u&nbsp;nás.</h1>
+    <h1 class="page-title">Děkujeme za vaši poptávku!</h1>
     <h2 style="font-size:22px;margin-top:44px">Co bude dál</h2>
     <ol class="steps" style="grid-template-columns:repeat(3,1fr);margin-top:20px">
-      <li class="step"><span class="n">01</span><h3>Ozveme se</h3><p>Do 3&nbsp;pracovních dnů se vám ozveme, doptáme se na detaily a&nbsp;domluvíme, kdy dostanete nabídku.</p></li>
-      <li class="step"><span class="n">02</span><h3>Nabídka</h3><p>Připravíme nabídku na míru.</p></li>
-      <li class="step"><span class="n">03</span><h3>Doladění</h3><p>Nabídku spolu doladíme a&nbsp;vy ji schválíte.</p></li>
+      <li class="step"><span class="n">1</span><h3>Ozveme se</h3><p>Většinou se vám ozveme do 3&nbsp;pracovních dnů. Probereme podrobnosti vašeho eventu a&nbsp;domluvíme se na dalším postupu.</p></li>
+      <li class="step"><span class="n">2</span><h3>Společné plánování</h3><p>Představíme vám možnosti, doporučíme vhodná řešení a&nbsp;společně vybereme variantu, která bude odpovídat vašim představám i&nbsp;rozpočtu.</p></li>
+      <li class="step"><span class="n">3</span><h3>Příprava a&nbsp;organizace</h3><p>Doladíme všechny detaily, zajistíme dodavatele, prostory, catering, techniku i&nbsp;program.</p></li>
     </ol>
     <div class="btns">
       <a class="link" href="#/reference">Prohlédnout reference →</a>
@@ -1215,12 +1246,12 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
 
 <template id="t-process">
   <ol class="steps">
-    <li class="step"><span class="n">01</span><h3>Poptávka</h3><p>Vyplníte krátký formulář: typ eventu, místo, datum, počet hostů a&nbsp;rozpočet.</p></li>
-    <li class="step"><span class="n">02</span><h3>Nabídka</h3><p>Připravíme nabídku na míru.</p></li>
-    <li class="step"><span class="n">03</span><h3>Doladění a&nbsp;schválení</h3><p>Nabídku schválíte, nebo ji společně upravíme.</p></li>
-    <li class="step"><span class="n">04</span><h3>Příprava</h3><p>Zajistíme vše domluvené. Těsně před eventem vám pošleme potvrzovací e-mail.</p></li>
-    <li class="step"><span class="n">05</span><h3>Realizace</h3><p>Event proběhne podle schváleného plánu.</p></li>
-    <li class="step"><span class="n">06</span><h3>Zpětná vazba</h3><p>Po eventu si s&nbsp;vámi projdeme, jak se povedl.</p></li>
+    <li class="step"><span class="n">1</span><h3>První kontakt</h3><p>Ozvete se nám s&nbsp;představou, co plánujete. Probereme základní informace, termín, počet hostů a&nbsp;vaše očekávání.</p></li>
+    <li class="step"><span class="n">2</span><h3>Společné plánování</h3><p>Představíme vám možnosti, doporučíme vhodná řešení a&nbsp;společně vybereme variantu, která bude odpovídat vašim představám i&nbsp;rozpočtu.</p></li>
+    <li class="step"><span class="n">3</span><h3>Příprava a&nbsp;organizace</h3><p>Doladíme všechny detaily, zajistíme dodavatele, prostory, catering, techniku i&nbsp;program. Připravíme harmonogram a&nbsp;pohlídáme vše potřebné.</p></li>
+    <li class="step"><span class="n">4</span><h3>Realizace eventu</h3><p>V&nbsp;den konání jsme na místě a&nbsp;staráme se o&nbsp;hladký průběh. Koordinujeme dodavatele, řešíme operativní záležitosti a&nbsp;dohlížíme na to, aby vše probíhalo podle plánu.</p></li>
+    <li class="step"><span class="n">5</span><h3>Dokončení a&nbsp;předání</h3><p>Po skončení eventu dohlédneme na potřebné dokončovací práce, úklid, vrácení potřebného vybavení a&nbsp;předání prostoru podle domluvy.</p></li>
+    <li class="step"><span class="n">6</span><h3>Zpětná vazba</h3><p>Zajímá nás, jak jste byli spokojeni. Probereme společně průběh eventu, vaše dojmy i&nbsp;případná doporučení do budoucna. Protože každý další event chceme připravit zase o&nbsp;něco lépe.</p></li>
   </ol>
 </template>
 
@@ -1233,11 +1264,12 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
         <a class="link faq-ask" href="#/kontakt">Napište nám →</a>
       </div>
       <div>
-        <div class="faq-item open"><button type="button" class="faq-q" aria-expanded="true">Jak dlouho dopředu je potřeba event poptat?</button><div class="faq-a"><div class="ph txt"><span>Odpověď, 1–3 věty</span></div></div></div>
-        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">Jezdíte i&nbsp;mimo Prahu?</button><div class="faq-a"><div class="ph txt"><span>Odpověď, 1–3 věty</span></div></div></div>
-        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">Další otázka</button><div class="faq-a"><div class="ph txt"><span>Otázka a&nbsp;odpověď</span></div></div></div>
-        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">Další otázka</button><div class="faq-a"><div class="ph txt"><span>Otázka a&nbsp;odpověď</span></div></div></div>
-        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">Další otázka</button><div class="faq-a"><div class="ph txt"><span>Otázka a&nbsp;odpověď</span></div></div></div>
+        <div class="faq-item open"><button type="button" class="faq-q" aria-expanded="true">Jak dlouho dopředu je potřeba event poptat?</button><div class="faq-a"><p>Ideální je ozvat se co nejdříve. U&nbsp;větších firemních eventů, konferencí a&nbsp;svateb doporučujeme začít s&nbsp;přípravami několik měsíců předem. Vánoční večírky a&nbsp;oblíbené termíny se navíc rychle plní. Máte ale event na poslední chvíli? Nevadí, ozvěte se nám a&nbsp;společně prověříme možnosti.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">Organizujete eventy pouze v&nbsp;Praze?</button><div class="faq-a"><p>Naší základnou je Praha, ale za klienty vyrážíme po celé České republice. Ať plánujete event v&nbsp;Praze, Brně, Ostravě nebo na druhém konci republiky, rádi vám pomůžeme najít vhodné řešení.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">Kolik stojí organizace eventu?</button><div class="faq-a"><p>Cena se odvíjí od typu eventu, počtu hostů, místa konání, programu a&nbsp;rozsahu služeb. Každý projekt připravujeme individuálně podle vašich představ a&nbsp;rozpočtu. Po úvodní konzultaci vám navrhneme možnosti a&nbsp;připravíme cenovou nabídku na míru.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">Jaký nejmenší a&nbsp;největší event zvládnete?</button><div class="faq-a"><p>Od 10 do 450 hostů na jednom eventu.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">Zajistíte také prostory, catering a&nbsp;techniku?</button><div class="faq-a"><p>Ano, můžeme zajistit komplexní servis včetně výběru vhodných prostor, cateringu, technického vybavení, programu, dekorací i&nbsp;dalších dodavatelů. Nemusíte tak koordinovat několik různých firem – vše společně naplánujeme a&nbsp;zajistíme.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">Jak probíhá první schůzka?</button><div class="faq-a"><p>Nejprve si poslechneme vaše představy, cíle a&nbsp;očekávání. Probereme možnosti realizace, termín, počet hostů i&nbsp;orientační rozpočet. Na základě toho navrhneme vhodné řešení a&nbsp;domluvíme další postup. První schůzka je nezávazná a&nbsp;zdarma.</p></div></div>
       </div>
     </div>
   </section>
@@ -1248,7 +1280,7 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
     <div class="cta2-grid">
       <h2 class="cta2-h"><span aria-hidden="true">Plánujete<br><span class="claim-word js-word js-cta-word">event?</span></span><span class="sr-only">Plánujete event?</span></h2>
       <div class="cta2-act">
-        <p class="cta2-lead">Pošlete nám pár základních údajů a&nbsp;připravíme nabídku na míru. Ozveme se do 3&nbsp;pracovních dnů.</p>
+        <p class="cta2-lead">Pošlete nám pár základních údajů a&nbsp;připravíme nabídku na míru. Většinou se ozveme do 3&nbsp;pracovních dnů.</p>
         <div class="btns"><a class="cta" href="#/kontakt">Chci poptat služby</a></div>
         <p class="cta2-note">První schůzka je nezávazná a&nbsp;zdarma.</p>
         <p class="cta2-tel">nebo zavolejte <a class="link" href="tel:+420602339569">+420&nbsp;602&nbsp;339&nbsp;569 →</a></p>
@@ -1276,7 +1308,7 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
       </div>
       <div>
         <h4>Kontakt</h4>
-        <ul class="ftr-contact"><li><a href="tel:+420602339569">+420&nbsp;602&nbsp;339&nbsp;569</a></li><li><a href="mailto:info@happyproduction.cz">info@happyproduction.cz</a></li><li>Šaldova 419/16<br>Praha&nbsp;8&nbsp;–&nbsp;Karlín</li><li>Sítě: <span class="ph-bar"></span></li></ul>
+        <ul class="ftr-contact"><li><a href="tel:+420602339569">+420&nbsp;602&nbsp;339&nbsp;569</a></li><li><a href="mailto:info@happyproduction.cz">info@happyproduction.cz</a></li><li>Šaldova 419/16<br>182&nbsp;00 Praha&nbsp;8&nbsp;–&nbsp;Karlín</li><li>Sítě: <span class="ph-bar"></span></li></ul>
       </div>
     </div>
     <div class="ftr-bottom">
@@ -1560,33 +1592,29 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
   // Co doplní klient: na meetingu ukáže, kde chybí obsah od klienta. Najetím na kolečko se ukáže otázka.
   var NEED_Q = {
     Q01: 'Nový název pro „Meetingy“. Pracovně „Konference a business eventy“, sedí?',
-    Q02: 'Půjčovna: co půjčujete, za jakých podmínek, ceník nebo katalog?',
+    Q02: 'Půjčovna: seznam vybavení s fotkami, popisem a cenou pro samostatnou stránku.',
     Q03: 'Krátký popis služby, 2–3 věty: pro koho, co zajistíte, typický rozsah.',
     Q05: 'Recenze od klientů, 2–3 věty, vždy s druhem eventu.',
     Q07: '3–4 realizace: klient, typ eventu, počet hostů, místo, rok a krátký popis.',
-    Q08: 'Seznam všech firemních klientů, které chcete v této sekci zmínit.',
-    Q09: 'Další členové týmu: jméno, role a jedna věta. U Petra Lízálka chybí role.',
+    Q08: 'Loga: v textech z 25. 11. JUST, Nahrin, Mondi, AFP Spedition, Auto Hégr; na webu teď Samsung, Setos, Bonveno, Jíša, Albi, JUST. Který seznam platí? Logo Mondi chybí.',
+    Q09: 'Tým: role a jedna věta ke každému, fotky. Ověřit jméno „Barbova Marková“.',
     Q10: '5–6 nejčastějších otázek s odpověďmi.',
     Q11: 'Chybí odkazy na sítě.',
-    Q15: 'Svatební balíčky (např. PREMIUM): jaké máte a mají být na webu?',
+    Q15: 'Svatební balíčky: texty máme, mají být na webu?',
     Q17: 'Texty Ochrany osobních údajů a zásad cookies.',
     Q21: '3–4 hodnoty, kterými se lišíte.',
-    Q22: 'Chybí: od kdy fungujete a proč Karlín.',
+    Q22: 'Chybí: proč Karlín. A čísla: v textu „stovky eventů“ (jinde 1 000+) a „300 hostů“ (jinde 10–450). Co platí?',
     Q24: 'Souhlasíte s tlačítkem „Poptat event“ a se slovem „event“ místo „akce“?'
   };
   var NEEDS = [
-    ['.hero3 .cta', 'Q24'],
-    ['.logos-head', 'Q08'], ['.svc-row[href$="konference-a-business-eventy"]', 'Q01'],
+    ['.logos-head', 'Q08'],
     ['.works .car-slide:first-child', 'Q07'],
-    ['.vals3', 'Q21'],
-    ['.q2-stage', 'Q05'], ['.faq-wrap > :last-child', 'Q10'],
+    ['.q2-stage', 'Q05'],
     ['.ftr-grid > :last-child', 'Q11'],
-    ['#acc-firemni-eventy .acc-h', 'Q03'], ['#acc-konference-a-business-eventy .acc-h', 'Q01 Q03'],
-    ['#acc-reklamni-material .acc-h', 'Q03'], ['#acc-oslavy .acc-h', 'Q03'],
-    ['#acc-svatby .acc-h', 'Q03 Q15'], ['#acc-pujcovna .acc-h', 'Q02'],
-    ['.case-grid', 'Q07'], ['[data-label^="RF-04"] .cards', 'Q05'], ['[data-label^="RF-05"] .kicker', 'Q08'],
-    ['[data-label^="ON-03"] .split .ph.txt', 'Q22'],
-    ['.values', 'Q21'], ['[data-label^="ON-06"] .cards', 'Q09'],
+    ['#acc-svatby .js-balicky', 'Q15'], ['#acc-pujcovna .acc-h', 'Q02'],
+    ['.case-grid', 'Q07'], ['[data-label^="RF-04"] .cards', 'Q05'], ['[data-label^="RF-05"] h2', 'Q08'],
+    ['[data-label^="ON-03"] .story-txt', 'Q22'],
+    ['[data-label^="ON-06"] .cards', 'Q09'],
     ['.aside .card:first-child', 'Q11'],
     ['.legal-grid', 'Q17']
   ];
@@ -1690,7 +1718,7 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
 
   // Přepínač Wireframe / Design (Ondra 13. 11.). Design je zatím jen pro homepage, na ostatních stránkách je tlačítko Design zašedlé.
   // Volba se pamatuje (v adrese ?v=design, ať jde poslat odkaz rovnou na design, a v prohlížeči). Bez volby se homepage otevře v designu.
-  var DESIGN_SRC = 'design/homepage-design.html?v=3a7bb748', DESIGN_PAGES = {home: 1};
+  var DESIGN_SRC = 'design/homepage-design.html?v=e5260f04', DESIGN_PAGES = {home: 1};
   var modeBtns = $$('.js-mode button'), frame = $('#designFrame'), wantDesign = true;
   try { var saved = localStorage.getItem('hp-view'); if (saved) wantDesign = saved === 'design'; } catch (e) {}
   function curPage(){ var p = $('.page:not([hidden])'); return p ? p.dataset.page : 'home'; }

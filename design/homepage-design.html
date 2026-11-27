@@ -217,7 +217,7 @@ button.tab{background:none;border:0;cursor:pointer}.tab:hover{color:var(--cream)
 @media (prefers-reduced-motion:reduce){.slides > div{transition:none}}
 .vals{margin-top:clamp(80px,7.4vw,120px)}
 .vals h3{font:var(--t-h3l);letter-spacing:-.03em;color:var(--ink)}
-.vals ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:clamp(24px,2.4vw,36px)}
+.vals ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin-top:clamp(24px,2.4vw,36px)}
 .vals li{display:grid;grid-row:span 2;grid-template-rows:subgrid;align-content:start}   /* vysvětlení hodnot začínají na stejné výšce */
 .vals li p{margin-top:12px;font:var(--t-text);letter-spacing:0}
 .vals .ph{color:rgb(74 87 89 / .7);font-style:italic}   /* vysvětlení hodnoty doplní klient (Q21, UX analýza bod 9) */
@@ -307,14 +307,12 @@ button.tab{background:none;border:0;cursor:pointer}.tab:hover{color:var(--cream)
 
 
 /* IKONY JAKO PRVEK BRANDU (rozhodnutí 45): jedna na sekci, na hraně sekce nebo mimo mřížku, nikdy přes text, natočené jako nálepky
-   a bez dalších stínů. Střídají strany: hero vpravo, realizace vlevo, ohlasy vpravo, výzva vlevo. Nikdy nevyjedou z okna (max 10px od kraje). */
+   a bez dalších stínů. Na homepage jen dvě (Ondra 27. 11.): přípitek u realizací vlevo, mikrofon u ohlasů vpravo; hero a výzva bez emoji. Nikdy nevyjedou z okna (max 10px od kraje). */
 .bi{position:absolute;z-index:5;display:block;height:auto;pointer-events:none}
-.bi-hero{z-index:1;width:calc(var(--d) * .6);left:calc(var(--d) * -.2);top:calc(var(--d) * -.17);transform:scaleX(-1) rotate(12deg)}   /* balónky 2× původní, za kruhem vlevo nahoře (Ondra 13. 11.: na druhou stranu), zrcadlené, ať se naklání ven */
-@media (max-width:1366px){.bi-hero{width:calc(var(--d) * .5);left:calc(var(--d) * -.12)}}   /* na užších obrazovkách menší a blíž kruhu, ať nesahají k nadpisu */
+/* Hero zatím bez ikony: balónky (klient 14. 11.) i typografická nálepka (Ondra 27. 11.) pryč, nové emoji se navrhují. */
 .works,.quotes,.faq{position:relative}
 .bi-works{width:clamp(104px,9.6vw,140px);left:max(10px,calc(var(--gl) - clamp(52px,4.8vw,70px)));top:calc(-1 * clamp(52px,4.8vw,70px));transform:rotate(-10deg)}   /* přípitek na hraně rozcestník → realizace, napůl mimo mřížku */
 .bi-quotes{width:clamp(124px,11.6vw,170px);right:max(10px,calc(max(var(--gutter),(100vw - var(--max)) / 2) - clamp(62px,5.8vw,85px)));top:calc(-1 * clamp(62px,5.8vw,85px));transform:rotate(-8deg)}   /* mikrofon na hraně O nás → ohlasy */
-.bi-faq{width:clamp(96px,8.9vw,130px);left:max(10px,calc(max(var(--gutter),(100vw - var(--max)) / 2) - clamp(48px,4.45vw,65px)));bottom:calc(-1 * clamp(48px,4.45vw,65px));transform:rotate(12deg)}   /* prstýnek na hraně časté otázky → výzva */
 
 /* USP: čísla v Ink, pod nimi posunutá barevná kopie jako risografový tisk (rozhodnutí 46; čistě barevná čísla byla nečitelná).
    8 let Mango, 1 000+ Blush, 10–450 Sage (Ondra 13. 11.: žlutá zpět), linka nad číslem ve stejné barvě. Čitelnost 9,3 : 1. */
@@ -347,7 +345,7 @@ button.tab{background:none;border:0;cursor:pointer}.tab:hover{color:var(--cream)
 .word .w.leave{transform:rotateX(90deg);opacity:0}
 /* Hero: prstenec se za 3 s dokreslí, pak se nová fotka prolne přes starou (crossfade, Ondra 13. 11.; zkoušeno otočení mince a dotočení po prstenci). */
 .v-a .win{perspective:2000px}
-.disc{position:absolute;inset:0;z-index:2}   /* pořadí v kruhu: prstenec (dole), balónky před ním, fotka nahoře (Ondra 13. 11.) */
+.disc{position:absolute;inset:0;z-index:2}   /* pořadí v kruhu: prstenec (dole), fotka nad ním */
 .face.a{z-index:1}
 .face.fade{animation:faceFade .9s ease-in-out both}
 @keyframes faceFade{from{opacity:0}to{opacity:1}}
@@ -381,14 +379,15 @@ button.tab{background:none;border:0;cursor:pointer}.tab:hover{color:var(--cream)
 .js-anim .steps .ln{clip-path:inset(-12px 100% -12px 0);transition:clip-path .45s var(--ease-out);transition-delay:calc(var(--i,0) * .32s + .18s)}
 .js-anim .steps.is-drawn .sg2{transform:scale(1);opacity:1}
 .js-anim .steps.is-drawn .ln{clip-path:inset(-12px -16px -12px 0)}
-/* Mikro interakce přípitku (pilot, Ondra 13. 11.): ikona rozřezaná na levou a pravou sklenku a kapky (vrstvy na stejném plátně,
+/* Emoji ve stylu „tučný geometrický piktogram“ (rozhodnutí 66, 27. 11.; generováno v Magnificu, vrstvy rozřezané skriptem rez_geo.py).
+   Mikro interakce přípitku (Ondra 13. 11.): ikona rozřezaná na levou a pravou sklenku a jiskry s konfetami (vrstvy na stejném plátně,
    v klidu složené = původní ikona). Sklenky se od sebe naklopí kolem patky, ťuknou se a vyskočí kapky. Hraje jednou, když ikona vjede
    na obrazovku, a znovu po najetí myší. Při „omezit pohyb“ stojí. */
 .bi-toast{aspect-ratio:1}
 .bi-toast img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.bi-toast .l{transform-origin:26.6% 94.8%}
-.bi-toast .r{transform-origin:71.7% 94.1%}
-.bi-toast .k{transform-origin:49% 26%}
+.bi-toast .l{transform-origin:29.5% 96.9%}
+.bi-toast .r{transform-origin:70.5% 96.9%}
+.bi-toast .k{transform-origin:50.9% 30.4%}
 .js-anim .bi-toast{pointer-events:auto}
 .js-anim .bi-toast.play .l{animation:toastL 1.15s cubic-bezier(.45,0,.25,1) both}
 .js-anim .bi-toast.play .r{animation:toastR 1.15s cubic-bezier(.45,0,.25,1) both}
@@ -396,30 +395,20 @@ button.tab{background:none;border:0;cursor:pointer}.tab:hover{color:var(--cream)
 @keyframes toastL{0%{transform:rotate(0)}32%{transform:rotate(-6deg)}50%{transform:rotate(1.4deg)}63%{transform:rotate(-.7deg)}76%{transform:rotate(.3deg)}100%{transform:rotate(0)}}
 @keyframes toastR{0%{transform:rotate(0)}32%{transform:rotate(6deg)}50%{transform:rotate(-1.4deg)}63%{transform:rotate(.7deg)}76%{transform:rotate(-.3deg)}100%{transform:rotate(0)}}
 @keyframes toastK{0%{opacity:1;transform:scale(1)}16%{opacity:0;transform:scale(.55)}49%{opacity:0;transform:scale(.25)}60%{opacity:1;transform:scale(1.14)}74%{transform:scale(.96)}86%{transform:scale(1.02)}100%{opacity:1;transform:scale(1)}}
-/* Mikro interakce ostatních ikon (rozhodnutí 59). Osy otáčení změřené z obrázků: mašle balónků, patka mikrofonu, spodek prstenu. */
-/* Vrstva s textem hero leží přes celou plochu a brala myš fotce i balónkům: myš propustí, klikací zůstane jen text */
-.v-a .in,.v-a .in .wrap,.wring{pointer-events:none}   /* i prstenec kolem fotky (průhledný čtverec přes balónky) */
+/* Mikro interakce ostatních ikon (rozhodnutí 59). Osy otáčení změřené z obrázků: patka mikrofonu, spodek prstenu. */
+/* Vrstva s textem hero leží přes celou plochu a brala myš fotce: myš propustí, klikací zůstane jen text */
+.v-a .in,.v-a .in .wrap,.wring{pointer-events:none}   /* i prstenec kolem fotky (průhledný čtverec přes fotku) */
 .v-a .copy{pointer-events:auto}
-.bi-balloons img,.bi-mic img{display:block;width:100%;height:auto}
-.bi-balloons img{transform-origin:44.2% 84%}
-.bi-mic img{transform-origin:47.9% 95.3%}
-.bi-wed{aspect-ratio:1}
-.bi-wed img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.bi-wed .pr{transform-origin:49.9% 97.8%}
-.js-anim .bi-mic,.js-anim .bi-wed{pointer-events:auto}
-/* balónky se pořád jemně houpou kolem mašle jako na provázku (Ondra 13. 11.: „dej do loopu“); začínají ve středu výkyvu, takže po načtení necuknou */
-.js-anim .bi-balloons img{animation:balloonLoop 2.8s ease-in-out -1.4s infinite alternate}
-@keyframes balloonLoop{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+.bi-mic{aspect-ratio:1}
+.bi-mic img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bi-mic .pm{transform-origin:46.2% 96.8%}
+.bi-mic .zv{transform-origin:66.1% 28.2%}
+.js-anim .bi-mic{pointer-events:auto}
 /* mikrofon: „ťuk ťuk, zkouška“ – dvakrát se cuknutím nakloní na stojanu */
-.js-anim .bi-mic.play img{animation:mic 1.1s ease-out both}
+.js-anim .bi-mic.play .pm{animation:mic 1.1s ease-out both}
+.js-anim .bi-mic.play .zv{animation:zvuk 1.1s ease-out both}
+@keyframes zvuk{0%{opacity:1;transform:scale(1)}6%{opacity:.2;transform:scale(.85)}14%{opacity:1;transform:scale(1.12)}30%{transform:scale(1)}41%{opacity:.2;transform:scale(.85)}49%{opacity:1;transform:scale(1.12)}66%,100%{opacity:1;transform:scale(1)}}
 @keyframes mic{0%{transform:rotate(0)}9%{transform:rotate(-7deg)}22%{transform:rotate(1.6deg)}32%{transform:rotate(0)}44%{transform:rotate(-7deg)}57%{transform:rotate(1.6deg)}70%{transform:rotate(-.4deg)}100%{transform:rotate(0)}}
-/* prstýnek: prsten se pohoupne, tři jiskry postupně problikají (čtyřcípá hvězda otočená o 90° vypadá stejně) */
-.js-anim .bi-wed.play .pr{animation:rock 1.4s cubic-bezier(.37,0,.63,1) both}
-.js-anim .bi-wed.play .j{animation:twinkle .7s ease-in-out both}
-.js-anim .bi-wed.play .j2{animation-delay:.2s}
-.js-anim .bi-wed.play .j3{animation-delay:.4s}
-@keyframes rock{0%{transform:rotate(0)}24%{transform:rotate(-5deg)}54%{transform:rotate(3deg)}80%{transform:rotate(-1deg)}100%{transform:rotate(0)}}
-@keyframes twinkle{0%{transform:scale(1) rotate(0)}40%{transform:scale(.15) rotate(45deg)}74%{transform:scale(1.3) rotate(90deg)}100%{transform:scale(1) rotate(90deg)}}
 </style>
 </head>
 <body>
@@ -437,7 +426,7 @@ button.tab{background:none;border:0;cursor:pointer}.tab:hover{color:var(--cream)
     </div>
   </header>
   <div class="pattern"></div>
-  <figure class="win wa"><span class="bi bi-hero bi-balloons" aria-hidden="true"><img src="img/ikony/oslavy-768.webp" alt=""></span><div class="disc"><div class="face a"><img src="img/hero/uvod-o309.jpg" alt="Nadšená žena s dlaněmi na tvářích"></div><div class="face b" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></div></div><svg class="wring" viewBox="0 0 100 100" aria-hidden="true"><circle class="rtrack" cx="50" cy="50" r="49" pathLength="100"/><circle class="ghost" cx="50" cy="50" r="49" pathLength="100"/><circle class="prog" cx="50" cy="50" r="49" pathLength="100"/></svg></figure>
+  <figure class="win wa"><div class="disc"><div class="face a"><img src="img/hero/uvod-o309.jpg" alt="Nadšená žena s dlaněmi na tvářích"></div><div class="face b" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></div></div><svg class="wring" viewBox="0 0 100 100" aria-hidden="true"><circle class="rtrack" cx="50" cy="50" r="49" pathLength="100"/><circle class="ghost" cx="50" cy="50" r="49" pathLength="100"/><circle class="prog" cx="50" cy="50" r="49" pathLength="100"/></svg></figure>
   <div class="in"><div class="wrap"><div class="copy"><h1>Eventová<br>agentura<br><span class="nw">v&nbsp;srdci Karlína</span></h1><p class="claim" aria-hidden="true">Děláme <b class="word">firemní eventy,</b><br>ze kterých odcházíte happy.</p><p class="sr-only">Děláme firemní eventy, konference, teambuildingy, vánoční večírky, oslavy a&nbsp;svatby, ze kterých odcházíte happy.</p><div class="tabs" role="group" aria-label="Typ eventu"><button type="button" class="tab on" aria-pressed="true">Firemní eventy</button><button type="button" class="tab" aria-pressed="false">Konference</button><button type="button" class="tab" aria-pressed="false">Teambuildingy</button><button type="button" class="tab" aria-pressed="false">Vánoční večírky</button><button type="button" class="tab" aria-pressed="false">Oslavy</button><button type="button" class="tab" aria-pressed="false">Svatby</button></div><a class="cta" href="#">Chci poptat služby</a></div></div></div>
 </section>
 
@@ -451,8 +440,8 @@ button.tab{background:none;border:0;cursor:pointer}.tab:hover{color:var(--cream)
   </div>
 </section>
 
-<section class="logos" aria-label="Pracovali jsme pro">
-  <div class="wrap logos-head"><p>Pracovali jsme pro</p><a class="lnk" href="#">Reference <span>→</span></a></div>
+<section class="logos" aria-label="Důvěřují nám">
+  <div class="wrap logos-head"><p>Důvěřují nám</p><a class="lnk" href="#">Reference <span>→</span></a></div>
   <div class="marquee"><div class="track"><span class="lgw" style="--k:0.74;--ar:7051.40/1080.00;--dy:0" role="img" aria-label="Samsung"><svg class="c" viewBox="0 0 7051.40 1080.00" aria-hidden="true"><use href="#lg-samsung-c"/></svg></span><span class="lgw" style="--k:0.68;--ar:250/40;--dy:0" role="img" aria-label="Setos"><span class="lg-col lg-setos"></span></span><span class="lgw" style="--k:0.95;--ar:295.00/60.01;--dy:-0.13" role="img" aria-label="Bonveno"><svg class="c" viewBox="0 0 295.00 60.01" aria-hidden="true"><use href="#lg-bonveno-c"/></svg></span><span class="lgw" style="--k:0.74;--ar:754.47/232.69;--dy:-0.06" role="img" aria-label="Jíša"><svg class="c" viewBox="0 0 754.47 232.69" aria-hidden="true"><use href="#lg-jisa-c"/></svg></span><span class="lgw" style="--k:0.86;--ar:198/80;--dy:-0.04" role="img" aria-label="Albi"><span class="lg-col lg-albi"></span></span><span class="lgw" style="--k:1.12;--ar:227.76/64.13;--dy:0" role="img" aria-label="Just"><svg class="c" viewBox="0 0 227.76 64.13" aria-hidden="true"><use href="#lg-just-c"/></svg></span><span class="lgw" style="--k:0.74;--ar:7051.40/1080.00;--dy:0" aria-hidden="true"><svg class="c" viewBox="0 0 7051.40 1080.00" aria-hidden="true"><use href="#lg-samsung-c"/></svg></span><span class="lgw" style="--k:0.68;--ar:250/40;--dy:0" aria-hidden="true"><span class="lg-col lg-setos"></span></span><span class="lgw" style="--k:0.95;--ar:295.00/60.01;--dy:-0.13" aria-hidden="true"><svg class="c" viewBox="0 0 295.00 60.01" aria-hidden="true"><use href="#lg-bonveno-c"/></svg></span><span class="lgw" style="--k:0.74;--ar:754.47/232.69;--dy:-0.06" aria-hidden="true"><svg class="c" viewBox="0 0 754.47 232.69" aria-hidden="true"><use href="#lg-jisa-c"/></svg></span><span class="lgw" style="--k:0.86;--ar:198/80;--dy:-0.04" aria-hidden="true"><span class="lg-col lg-albi"></span></span><span class="lgw" style="--k:1.12;--ar:227.76/64.13;--dy:0" aria-hidden="true"><svg class="c" viewBox="0 0 227.76 64.13" aria-hidden="true"><use href="#lg-just-c"/></svg></span></div></div>
   <div class="marquee rev" aria-hidden="true"><div class="track"><span class="lgw" style="--k:0.74;--ar:754.47/232.69;--dy:-0.06" aria-hidden="true"><svg class="c" viewBox="0 0 754.47 232.69" aria-hidden="true"><use href="#lg-jisa-c"/></svg></span><span class="lgw" style="--k:1.12;--ar:227.76/64.13;--dy:0" aria-hidden="true"><svg class="c" viewBox="0 0 227.76 64.13" aria-hidden="true"><use href="#lg-just-c"/></svg></span><span class="lgw" style="--k:0.86;--ar:198/80;--dy:-0.04" aria-hidden="true"><span class="lg-col lg-albi"></span></span><span class="lgw" style="--k:0.74;--ar:7051.40/1080.00;--dy:0" aria-hidden="true"><svg class="c" viewBox="0 0 7051.40 1080.00" aria-hidden="true"><use href="#lg-samsung-c"/></svg></span><span class="lgw" style="--k:0.95;--ar:295.00/60.01;--dy:-0.13" aria-hidden="true"><svg class="c" viewBox="0 0 295.00 60.01" aria-hidden="true"><use href="#lg-bonveno-c"/></svg></span><span class="lgw" style="--k:0.68;--ar:250/40;--dy:0" aria-hidden="true"><span class="lg-col lg-setos"></span></span><span class="lgw" style="--k:0.74;--ar:754.47/232.69;--dy:-0.06" aria-hidden="true"><svg class="c" viewBox="0 0 754.47 232.69" aria-hidden="true"><use href="#lg-jisa-c"/></svg></span><span class="lgw" style="--k:1.12;--ar:227.76/64.13;--dy:0" aria-hidden="true"><svg class="c" viewBox="0 0 227.76 64.13" aria-hidden="true"><use href="#lg-just-c"/></svg></span><span class="lgw" style="--k:0.86;--ar:198/80;--dy:-0.04" aria-hidden="true"><span class="lg-col lg-albi"></span></span><span class="lgw" style="--k:0.74;--ar:7051.40/1080.00;--dy:0" aria-hidden="true"><svg class="c" viewBox="0 0 7051.40 1080.00" aria-hidden="true"><use href="#lg-samsung-c"/></svg></span><span class="lgw" style="--k:0.95;--ar:295.00/60.01;--dy:-0.13" aria-hidden="true"><svg class="c" viewBox="0 0 295.00 60.01" aria-hidden="true"><use href="#lg-bonveno-c"/></svg></span><span class="lgw" style="--k:0.68;--ar:250/40;--dy:0" aria-hidden="true"><span class="lg-col lg-setos"></span></span></div></div>
 </section>
@@ -481,7 +470,7 @@ button.tab{background:none;border:0;cursor:pointer}.tab:hover{color:var(--cream)
 </section>
 
 <section class="works" aria-labelledby="works-h">
-  <span class="bi bi-works bi-toast" aria-hidden="true"><img class="l" src="img/ikony/pripitek-leva-280.webp" alt=""><img class="r" src="img/ikony/pripitek-prava-280.webp" alt=""><img class="k" src="img/ikony/pripitek-kapky-280.webp" alt=""></span>
+  <span class="bi bi-works bi-toast" aria-hidden="true"><img class="l" src="img/ikony/emoji-geo/pripitek-leva-280.webp" alt=""><img class="r" src="img/ikony/emoji-geo/pripitek-prava-280.webp" alt=""><img class="k" src="img/ikony/emoji-geo/pripitek-jiskry-280.webp" alt=""></span>
   <div class="wrap works-head">
     <h2 id="works-h">Vybrané realizace</h2>
     <div class="car-ctrl"><span class="car-count" aria-live="polite"><b class="js-cur">01</b> / 06</span><button type="button" class="car-btn" data-dir="-1" aria-label="Předchozí realizace">←</button><button type="button" class="car-btn" data-dir="1" aria-label="Další realizace">→</button></div>
@@ -493,8 +482,8 @@ button.tab{background:none;border:0;cursor:pointer}.tab:hover{color:var(--cream)
 <section class="proc" aria-labelledby="proc-h">
   <div class="wrap">
     <h2 id="proc-h">Jak probíhá spolupráce s&nbsp;námi</h2>
-    <p class="proc-lead">Šest kroků od poptávky po zpětnou vazbu.</p>
-    <ol class="steps"><li class="step"><span class="mk" aria-hidden="true"><span class="sg2"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="sp" cx="28" cy="28" r="19.5"/><circle class="rg" cx="28" cy="28" r="26.5" pathLength="100"/></svg><span class="num" aria-hidden="true">1</span></span><span class="ln"></span></span><h3>Poptávka</h3><p>Vyplníte krátký formulář: typ eventu, místo, datum, počet hostů a&nbsp;rozpočet.</p></li><li class="step"><span class="mk" aria-hidden="true"><span class="sg2"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="sp" cx="28" cy="28" r="19.5"/><circle class="rg" cx="28" cy="28" r="26.5" pathLength="100"/></svg><span class="num" aria-hidden="true">2</span></span><span class="ln"></span></span><h3>Nabídka</h3><p>Připravíme nabídku na míru.</p></li><li class="step"><span class="mk" aria-hidden="true"><span class="sg2"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="sp" cx="28" cy="28" r="19.5"/><circle class="rg" cx="28" cy="28" r="26.5" pathLength="100"/></svg><span class="num" aria-hidden="true">3</span></span><span class="ln"></span></span><h3>Doladění a&nbsp;schválení</h3><p>Nabídku schválíte, nebo ji společně upravíme.</p></li><li class="step"><span class="mk" aria-hidden="true"><span class="sg2"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="sp" cx="28" cy="28" r="19.5"/><circle class="rg" cx="28" cy="28" r="26.5" pathLength="100"/></svg><span class="num" aria-hidden="true">4</span></span><span class="ln"></span></span><h3>Příprava</h3><p>Zajistíme vše domluvené. Těsně před eventem vám pošleme potvrzovací e-mail.</p></li><li class="step"><span class="mk" aria-hidden="true"><span class="sg2"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="sp" cx="28" cy="28" r="19.5"/><circle class="rg" cx="28" cy="28" r="26.5" pathLength="100"/></svg><span class="num" aria-hidden="true">5</span></span><span class="ln"></span></span><h3>Realizace</h3><p>Event proběhne podle schváleného plánu.</p></li><li class="step"><span class="mk" aria-hidden="true"><span class="sg2"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="sp" cx="28" cy="28" r="19.5"/><circle class="rg" cx="28" cy="28" r="26.5" pathLength="100"/></svg><span class="num" aria-hidden="true">6</span></span></span><h3>Zpětná vazba</h3><p>Po eventu si s&nbsp;vámi projdeme, jak se povedl.</p></li></ol>
+    <p class="proc-lead">Šest kroků od prvního kontaktu po zpětnou vazbu.</p>
+    <ol class="steps"><li class="step"><span class="mk" aria-hidden="true"><span class="sg2"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="sp" cx="28" cy="28" r="19.5"/><circle class="rg" cx="28" cy="28" r="26.5" pathLength="100"/></svg><span class="num" aria-hidden="true">1</span></span><span class="ln"></span></span><h3>První kontakt</h3><p>Ozvete se nám s&nbsp;představou, co plánujete.</p></li><li class="step"><span class="mk" aria-hidden="true"><span class="sg2"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="sp" cx="28" cy="28" r="19.5"/><circle class="rg" cx="28" cy="28" r="26.5" pathLength="100"/></svg><span class="num" aria-hidden="true">2</span></span><span class="ln"></span></span><h3>Společné plánování</h3><p>Představíme vám možnosti, doporučíme vhodná řešení a&nbsp;společně vybereme variantu, která bude odpovídat vašim představám i&nbsp;rozpočtu.</p></li><li class="step"><span class="mk" aria-hidden="true"><span class="sg2"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="sp" cx="28" cy="28" r="19.5"/><circle class="rg" cx="28" cy="28" r="26.5" pathLength="100"/></svg><span class="num" aria-hidden="true">3</span></span><span class="ln"></span></span><h3>Příprava a&nbsp;organizace</h3><p>Doladíme všechny detaily, zajistíme dodavatele, prostory, catering, techniku i&nbsp;program.</p></li><li class="step"><span class="mk" aria-hidden="true"><span class="sg2"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="sp" cx="28" cy="28" r="19.5"/><circle class="rg" cx="28" cy="28" r="26.5" pathLength="100"/></svg><span class="num" aria-hidden="true">4</span></span><span class="ln"></span></span><h3>Realizace eventu</h3><p>V&nbsp;den konání jsme na místě a&nbsp;staráme se o&nbsp;hladký průběh.</p></li><li class="step"><span class="mk" aria-hidden="true"><span class="sg2"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="sp" cx="28" cy="28" r="19.5"/><circle class="rg" cx="28" cy="28" r="26.5" pathLength="100"/></svg><span class="num" aria-hidden="true">5</span></span><span class="ln"></span></span><h3>Dokončení a&nbsp;předání</h3><p>Po skončení eventu dohlédneme na potřebné dokončovací práce, úklid, vrácení potřebného vybavení a&nbsp;předání prostoru podle domluvy.</p></li><li class="step"><span class="mk" aria-hidden="true"><span class="sg2"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="sp" cx="28" cy="28" r="19.5"/><circle class="rg" cx="28" cy="28" r="26.5" pathLength="100"/></svg><span class="num" aria-hidden="true">6</span></span></span><h3>Zpětná vazba</h3><p>Zajímá nás, jak jste byli spokojeni.</p></li></ol>
     <div class="proc-act"><a class="cta" href="#">Chci poptat služby</a><p>První schůzka je nezávazná a&nbsp;zdarma.</p></div>
   </div>
 </section>
@@ -504,21 +493,21 @@ button.tab{background:none;border:0;cursor:pointer}.tab:hover{color:var(--cream)
     <div class="about-grid">
       <div class="about-txt">
         <h2 id="about-h">Jsme<br><span class="nw">Happy Production.</span></h2>
-        <p class="about-sub">Vaše eventovka v&nbsp;srdci Karlína.</p>
-        <p class="about-story">Náš tým tvoří energičtí a&nbsp;přátelští lidé, kteří mají rádi výzvy. Svou práci děláme profesionálně, s&nbsp;úsměvem a&nbsp;radostí.</p>
+        <p class="about-sub">Eventová agentura, která dělá věci s&nbsp;radostí.</p>
+        <p class="about-story">Happy Production vznikla v&nbsp;roce 2018 s&nbsp;jednoduchou myšlenkou: organizovat eventy tak, aby na ně lidé rádi vzpomínali. Jsme tým lidí, které jejich práce baví.</p>
         <a class="lnk" href="#">Poznejte nás <span>→</span></a>
       </div>
       <div class="about-photo"><div class="slides" aria-roledescription="prezentace fotek"><div class="on" role="img" aria-label="Místo pro fotku týmu 1"><span>Fotka týmu 1 / 3</span></div><div role="img" aria-label="Místo pro fotku týmu 2"><span>Fotka týmu 2 / 3</span></div><div role="img" aria-label="Místo pro fotku týmu 3"><span>Fotka týmu 3 / 3</span></div></div><div class="dots"><button type="button" aria-label="Fotka 1" class="on" aria-current="true"></button><button type="button" aria-label="Fotka 2"></button><button type="button" aria-label="Fotka 3"></button></div></div>
     </div>
     <div class="vals">
       <h3>Na čem si zakládáme</h3>
-      <ul><li>Přátelský a&nbsp;vstřícný přístup<p class="ph">Jedna věta, co to znamená v&nbsp;praxi. Doplní klient.</p></li><li>Spokojenost klienta<p class="ph">Jedna věta, co to znamená v&nbsp;praxi. Doplní klient.</p></li><li>Zážitek, na který se nezapomíná<p class="ph">Jedna věta, co to znamená v&nbsp;praxi. Doplní klient.</p></li></ul>
+      <ul><li>Přátelský a&nbsp;vstřícný přístup<p>Věříme, že skvělý event začíná skvělou spoluprací. Nasloucháme vašim představám, komunikujeme otevřeně a&nbsp;hledáme řešení, která dávají smysl.</p></li><li>Profesionalita a&nbsp;spolehlivost<p>Za každým povedeným eventem je spousta příprav. Hlídáme termíny, rozpočty i&nbsp;detaily a&nbsp;můžete se spolehnout, že na nic důležitého nezapomeneme.</p></li><li>Kreativita a&nbsp;flexibilita<p>Každý event je jiný a&nbsp;my nemáme rádi univerzální řešení. Přicházíme s&nbsp;nápady, hledáme nové možnosti a&nbsp;dokážeme reagovat i&nbsp;na nečekané situace.</p></li><li>Radost z&nbsp;toho, co&nbsp;děláme<p>Práce nás baví a&nbsp;je to na ní vidět. Pozitivní energii přenášíme do spolupráce i&nbsp;samotných eventů. Protože když nás baví přípravy, o&nbsp;to větší radost mají naši klienti z&nbsp;výsledku.</p></li></ul>
     </div>
   </div>
 </section>
 
 <section class="quotes" aria-labelledby="q-h">
-  <span class="bi bi-quotes bi-mic" aria-hidden="true"><img src="img/ikony/konference-340.webp" alt=""></span>
+  <span class="bi bi-quotes bi-mic" aria-hidden="true"><img class="pm" src="img/ikony/emoji-geo/mikrofon-predmet-340.webp" alt=""><img class="zv" src="img/ikony/emoji-geo/mikrofon-jiskry-340.webp" alt=""></span>
   <div class="wrap q-grid">
     <div class="q-left">
       <h2 id="q-h">Co říkají naši klienti?</h2>
@@ -529,14 +518,13 @@ button.tab{background:none;border:0;cursor:pointer}.tab:hover{color:var(--cream)
 </section>
 
 <section class="faq" aria-labelledby="faq-h">
-  <span class="bi bi-faq bi-wed" aria-hidden="true"><img class="pr" src="img/ikony/prstynek-prsten-260.webp" alt=""><img class="j" src="img/ikony/prstynek-jiskra1-260.webp" alt="" style="transform-origin:25.1% 39.1%"><img class="j j2" src="img/ikony/prstynek-jiskra2-260.webp" alt="" style="transform-origin:26.4% 9.2%"><img class="j j3" src="img/ikony/prstynek-jiskra3-260.webp" alt="" style="transform-origin:75.8% 26.8%"></span>
   <div class="wrap faq-grid">
     <div class="faq-left">
       <h2 id="faq-h">Časté otázky</h2>
       <p>Nenašli jste odpověď?</p>
       <a class="lnk" href="#">Napište nám <span>→</span></a>
     </div>
-    <div class="faq-list"><div class="faq-item open"><button type="button" class="faq-q" aria-expanded="true" aria-controls="faq-a0" id="faq-q0">Jak dlouho dopředu je potřeba event poptat?<span class="faq-pm" aria-hidden="true"></span></button><div class="faq-a ph" id="faq-a0" role="region" aria-labelledby="faq-q0">Odpověď doplní klient (1–3 věty).</div></div><div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">Jezdíte i&nbsp;mimo Prahu?<span class="faq-pm" aria-hidden="true"></span></button><div class="faq-a ph" id="faq-a1" role="region" aria-labelledby="faq-q1">Odpověď doplní klient (1–3 věty).</div></div><div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">Jak se tvoří cena a&nbsp;kolik event stojí?<span class="faq-pm" aria-hidden="true"></span></button><div class="faq-a ph" id="faq-a2" role="region" aria-labelledby="faq-q2">Odpověď doplní klient (1–3 věty).</div></div><div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">Jaký nejmenší a&nbsp;největší event zvládnete?<span class="faq-pm" aria-hidden="true"></span></button><div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3">Od 10 do 450 hostů na jednom eventu.</div></div><div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">Zajistíte i&nbsp;prostory, catering nebo techniku?<span class="faq-pm" aria-hidden="true"></span></button><div class="faq-a ph" id="faq-a4" role="region" aria-labelledby="faq-q4">Odpověď doplní klient (1–3 věty).</div></div><div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">Jak probíhá první schůzka?<span class="faq-pm" aria-hidden="true"></span></button><div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5">První schůzka je nezávazná a&nbsp;zdarma. Můžeme se potkat i&nbsp;u&nbsp;nás v&nbsp;kanceláři v&nbsp;Karlíně.</div></div></div>
+    <div class="faq-list"><div class="faq-item open"><button type="button" class="faq-q" aria-expanded="true" aria-controls="faq-a0" id="faq-q0">Jak dlouho dopředu je potřeba event poptat?<span class="faq-pm" aria-hidden="true"></span></button><div class="faq-a" id="faq-a0" role="region" aria-labelledby="faq-q0">Ideální je ozvat se co nejdříve. U&nbsp;větších firemních eventů, konferencí a&nbsp;svateb doporučujeme začít s&nbsp;přípravami několik měsíců předem. Vánoční večírky a&nbsp;oblíbené termíny se navíc rychle plní. Máte ale event na poslední chvíli? Nevadí, ozvěte se nám a&nbsp;společně prověříme možnosti.</div></div><div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">Organizujete eventy pouze v&nbsp;Praze?<span class="faq-pm" aria-hidden="true"></span></button><div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1">Naší základnou je Praha, ale za klienty vyrážíme po celé České republice. Ať plánujete event v&nbsp;Praze, Brně, Ostravě nebo na druhém konci republiky, rádi vám pomůžeme najít vhodné řešení.</div></div><div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">Kolik stojí organizace eventu?<span class="faq-pm" aria-hidden="true"></span></button><div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2">Cena se odvíjí od typu eventu, počtu hostů, místa konání, programu a&nbsp;rozsahu služeb. Každý projekt připravujeme individuálně podle vašich představ a&nbsp;rozpočtu. Po úvodní konzultaci vám navrhneme možnosti a&nbsp;připravíme cenovou nabídku na míru.</div></div><div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">Jaký nejmenší a&nbsp;největší event zvládnete?<span class="faq-pm" aria-hidden="true"></span></button><div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3">Od 10 do 450 hostů na jednom eventu.</div></div><div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">Zajistíte také prostory, catering a&nbsp;techniku?<span class="faq-pm" aria-hidden="true"></span></button><div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4">Ano, můžeme zajistit komplexní servis včetně výběru vhodných prostor, cateringu, technického vybavení, programu, dekorací i&nbsp;dalších dodavatelů. Nemusíte tak koordinovat několik různých firem – vše společně naplánujeme a&nbsp;zajistíme.</div></div><div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">Jak probíhá první schůzka?<span class="faq-pm" aria-hidden="true"></span></button><div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5">Nejprve si poslechneme vaše představy, cíle a&nbsp;očekávání. Probereme možnosti realizace, termín, počet hostů i&nbsp;orientační rozpočet. Na základě toho navrhneme vhodné řešení a&nbsp;domluvíme další postup. První schůzka je nezávazná a&nbsp;zdarma.</div></div></div>
   </div>
 </section>
 
@@ -545,7 +533,7 @@ button.tab{background:none;border:0;cursor:pointer}.tab:hover{color:var(--cream)
   <div class="wrap final-grid">
     <h2 id="final-h" aria-label="Plánujete event?"><span aria-hidden="true">Plánujete<br><em class="word">event?</em></span></h2>
     <div class="final-act">
-      <p class="final-lead">Pošlete nám pár základních údajů a&nbsp;připravíme nabídku na míru. Ozveme se do&nbsp;3&nbsp;pracovních&nbsp;dnů.</p>
+      <p class="final-lead">Pošlete nám pár základních údajů a&nbsp;připravíme nabídku na míru. Většinou se ozveme do&nbsp;3&nbsp;pracovních&nbsp;dnů.</p>
       <a class="cta" href="#">Chci poptat služby</a>
       <p class="final-note">První schůzka je nezávazná a&nbsp;zdarma.</p>
       <p class="final-tel">nebo zavolejte <a href="tel:+420602339569">+420&nbsp;602&nbsp;339&nbsp;569&nbsp;→</a></p>
@@ -572,7 +560,7 @@ button.tab{background:none;border:0;cursor:pointer}.tab:hover{color:var(--cream)
       </div>
       <div class="ftr-col">
         <h3>Kontakt</h3>
-        <ul><li><a href="tel:+420602339569">+420&nbsp;602&nbsp;339&nbsp;569</a></li><li><a href="mailto:info@happyproduction.cz">info@happyproduction.cz</a></li><li>Šaldova 419/16<br>Praha&nbsp;8&nbsp;–&nbsp;Karlín</li><li>Sítě: <span class="ph">doplní klient</span></li></ul>
+        <ul><li><a href="tel:+420602339569">+420&nbsp;602&nbsp;339&nbsp;569</a></li><li><a href="mailto:info@happyproduction.cz">info@happyproduction.cz</a></li><li>Šaldova 419/16<br>182&nbsp;00 Praha&nbsp;8&nbsp;–&nbsp;Karlín</li><li>Sítě: <span class="ph">doplní klient</span></li></ul>
       </div>
     </div>
     <div class="ftr-bottom"><span>© 2026 Happy Production</span><span>IČO: 07096976</span><span class="sp"></span><a href="#">Ochrana osobních údajů</a><a href="#">Cookies</a></div>
@@ -818,11 +806,11 @@ button.tab{background:none;border:0;cursor:pointer}.tab:hover{color:var(--cream)
     inView(st, .35, function(){ st.classList.add('is-drawn'); });   // ne „in“: tak se jmenuje vnitřek hero (position:absolute)
   })();
 
-  // Mikro interakce ikon (rozhodnutí 58, 59): přehraje se po najetí myší; přípitek, mikrofon a prstýnek i jednou při vjetí na obrazovku.
+  // Mikro interakce ikon (rozhodnutí 58, 59): přehraje se po najetí myší; přípitek a mikrofon i jednou při vjetí na obrazovku.
   // Balónky v hero se houpou pořád dokola (jen CSS). Konec animace hlídá první obrázek (běží nejdéle).
   (function(){
     if (reduce) return;
-    $$('.bi-toast, .bi-mic, .bi-wed').forEach(function(t){   // balónky se houpou pořád, jen v CSS
+    $$('.bi-toast, .bi-mic').forEach(function(t){
       function play(){ if (!t.classList.contains('play')) t.classList.add('play'); }
       t.addEventListener('animationend', function(e){ if (e.target === t.firstElementChild) t.classList.remove('play'); });
       t.addEventListener('mouseenter', play);
