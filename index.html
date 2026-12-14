@@ -1716,9 +1716,10 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
   $('#f-typ').addEventListener('change', fillPod);
 
 
-  // Přepínač Wireframe / Design (Ondra 13. 11.). Design je zatím jen pro homepage, na ostatních stránkách je tlačítko Design zašedlé.
+  // Přepínač Wireframe / Design (Ondra 13. 11.). Design je pro homepage, Kontakt a Děkujeme (14. 12.), jinde je tlačítko Design zašedlé.
   // Volba se pamatuje (v adrese ?v=design, ať jde poslat odkaz rovnou na design, a v prohlížeči). Bez volby se homepage otevře v designu.
-  var DESIGN_SRC = 'design/homepage-design.html?v=e5260f04', DESIGN_PAGES = {home: 1};
+  var DESIGN_SRC = 'design/homepage-design.html?v=00e9fa1d', DESIGN_PAGES = {home: DESIGN_SRC, kontakt: 'design/kontakt-design.html?v=9b8633fa', dekujeme: 'design/dekujeme-design.html?v=8ad67dd5'};
+  var DESIGN_NAMES = {home: 'Homepage', kontakt: 'Kontakt', dekujeme: 'Děkujeme'}, nextAnchor = '';
   var modeBtns = $$('.js-mode button'), frame = $('#designFrame'), wantDesign = true;
   try { var saved = localStorage.getItem('hp-view'); if (saved) wantDesign = saved === 'design'; } catch (e) {}
   function curPage(){ var p = $('.page:not([hidden])'); return p ? p.dataset.page : 'home'; }
@@ -1726,16 +1727,21 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
     var q = new URLSearchParams((location.hash.split('?')[1]) || '');
     if (q.get('v')) wantDesign = q.get('v') === 'design';
     var page = curPage(), can = !!DESIGN_PAGES[page], on = can && wantDesign;
-    if (on && !frame.getAttribute('src')) frame.setAttribute('src', DESIGN_SRC);
+    if (on){   // každá stránka má svůj soubor designu; kotva (např. #poptavka) se předá do rámu
+      var src = DESIGN_PAGES[page] + (nextAnchor ? '#' + nextAnchor : '');
+      if (frame.dataset.src !== src){ frame.setAttribute('src', src); frame.dataset.src = src; }
+      frame.title = 'Design: ' + DESIGN_NAMES[page];
+    }
+    nextAnchor = '';
     frame.hidden = !on;
     document.documentElement.classList.toggle('is-design', on);
     modeBtns.forEach(function(b){
       var me = (b.dataset.mode === 'design') === on;
       b.classList.toggle('on', me); b.setAttribute('aria-pressed', me ? 'true' : 'false');
-      if (b.dataset.mode === 'design'){ b.disabled = !can; b.title = can ? '' : 'Design zatím jen pro homepage'; }
+      if (b.dataset.mode === 'design'){ b.disabled = !can; b.title = can ? '' : 'Design zatím jen pro homepage, Kontakt a Děkujeme'; }
     });
-    $('.js-rv-what').textContent = on ? 'design · homepage' : 'wireframy webu v1 · low-fi';
-    document.title = on ? 'Happy Production – design: Homepage' : document.title.replace('design:', 'wireframe:');
+    $('.js-rv-what').textContent = on ? 'design · ' + DESIGN_NAMES[page].toLowerCase() : 'wireframy webu v1 · low-fi';
+    document.title = on ? 'Happy Production – design: ' + DESIGN_NAMES[page] : document.title.replace('design:', 'wireframe:');
   }
   modeBtns.forEach(function(b){ b.addEventListener('click', function(){
     wantDesign = b.dataset.mode === 'design';
@@ -1745,6 +1751,13 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
     applyMode();
   }); });
   window.addEventListener('hashchange', function(){ setTimeout(applyMode, 0); });
+  // Odkaz v designu (data-go) přepne stránku wireframu a zůstane v designu; stránky bez designu se ukážou jako wireframe
+  window.addEventListener('message', function(e){
+    var d = e.data; if (e.source !== frame.contentWindow || !d || d.hp !== 'go') return;
+    wantDesign = true; nextAnchor = d.anchor || '';
+    var h = '#/' + d.path + '?v=design';
+    if (location.hash === h) applyMode(); else location.hash = h;
+  });
 
   window.addEventListener('hashchange', go);
   go();
