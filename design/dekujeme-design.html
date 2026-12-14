@@ -171,6 +171,15 @@ button.cta{border:0;cursor:pointer}
 .crumbs + h1{margin-top:clamp(20px,2vw,28px)}
 .pg-lead{margin-top:clamp(22px,2.2vw,30px);max-width:33em;font:var(--t-lead);color:var(--dark)}
 .pg-vis{grid-column:9 / span 4;display:flex;flex-direction:column;align-items:center;text-align:center}
+/* Úvod podstránky: velká značka (P na Kontaktu, H na Službách) v otevřeném kruhu jako „H“ v logu (výsek vpravo, rovně useknuté konce,
+   síla kroužku = síla dříku písma) a věta z brandu. Kroužek se po načtení jednou dokreslí. */
+.park{display:grid;place-items:center;width:1.9em;height:1.9em;font:700 clamp(124px,11.2vw,160px)/1 var(--f-head);color:var(--ink)}
+.park-p{position:relative;display:inline-block}
+.park .ring{position:absolute;left:50%;top:52%;width:1.9em;height:1.9em;transform:translate(-50%,-50%);overflow:visible}
+.park .ring circle{fill:none;stroke:var(--ink);stroke-width:2.9;stroke-linecap:butt;stroke-dasharray:82 113;transform-box:view-box;transform-origin:20px 20px;transform:rotate(50deg)}
+.js-anim .park .ring circle{animation:parkDraw 1.2s var(--ease-out) .3s both}
+@keyframes parkDraw{from{stroke-dasharray:0 113}to{stroke-dasharray:82 113}}
+.park-t{margin-top:clamp(18px,1.8vw,26px);font:var(--t-h3);letter-spacing:-.025em;color:var(--ink)}
 
 /* Děkujeme · úvod: nadpis a vedle přípitek (poptávka odešla, ťukneme si). Ťukne se po načtení a znovu po najetí myší. */
 .dk-toast{position:relative;display:block;width:clamp(170px,15vw,220px);transform:rotate(-9deg)}   /* vrstvy 440 px (2× velikosti), nařezané z pripitek-v1-pruhledny.png stejně jako 280px vrstvy na homepage */
@@ -193,7 +202,7 @@ button.cta{border:0;cursor:pointer}
 <header class="hdr">
   <div class="wrap hdr-in">
     <a class="logo" href="homepage-design.html" data-go="" aria-label="Happy Production, úvod"><svg viewBox="0 0 528.529296875 103.970703125" aria-hidden="true" focusable="false"><use href="#hp-logo"/></svg></a>
-    <nav class="nav" aria-label="Hlavní menu"><a class="dd" href="#" data-go="sluzby">Služby</a><a href="#" data-go="reference">Reference</a><a href="#" data-go="o-nas">O nás</a><a href="kontakt-design.html" data-go="kontakt">Kontakt</a></nav>
+    <nav class="nav" aria-label="Hlavní menu"><a class="dd" href="sluzby-design.html" data-go="sluzby">Služby</a><a href="#" data-go="reference">Reference</a><a href="#" data-go="o-nas">O nás</a><a href="kontakt-design.html" data-go="kontakt">Kontakt</a></nav>
     <a class="cta cta-sm" href="kontakt-design.html#poptavka" data-go="kontakt">Chci poptat služby</a>
   </div>
 </header>
@@ -223,13 +232,13 @@ button.cta{border:0;cursor:pointer}
       </div>
       <div class="ftr-col">
         <h3>Pro firmy</h3>
-        <ul><li><a href="#" data-go="sluzby/firemni-eventy">Firemní eventy</a></li><li><a href="#" data-go="sluzby/konference-a-business-eventy">Konference a&nbsp;business eventy</a></li></ul>
+        <ul><li><a href="sluzby-design.html#firemni-eventy" data-go="sluzby/firemni-eventy">Firemní eventy</a></li><li><a href="sluzby-design.html#konference-a-business-eventy" data-go="sluzby/konference-a-business-eventy">Konference a&nbsp;business eventy</a></li></ul>
         <h3>Reklama a&nbsp;tisk</h3>
-        <ul><li><a href="#" data-go="sluzby/reklamni-material">Reklamní materiál</a></li></ul>
+        <ul><li><a href="sluzby-design.html#reklamni-material" data-go="sluzby/reklamni-material">Reklamní materiál</a></li></ul>
       </div>
       <div class="ftr-col">
         <h3>Pro vás osobně</h3>
-        <ul><li><a href="#" data-go="sluzby/oslavy">Oslavy</a></li><li><a href="#" data-go="sluzby/svatby">Svatby</a></li><li><a href="#" data-go="sluzby/pujcovna">Půjčovna</a></li></ul>
+        <ul><li><a href="sluzby-design.html#oslavy" data-go="sluzby/oslavy">Oslavy</a></li><li><a href="sluzby-design.html#svatby" data-go="sluzby/svatby">Svatby</a></li><li><a href="sluzby-design.html#pujcovna" data-go="sluzby/pujcovna">Půjčovna</a></li></ul>
       </div>
       <div class="ftr-col">
         <h3>Kontakt</h3>

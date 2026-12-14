@@ -125,8 +125,7 @@ button.cta{border:0;cursor:pointer}
 .crumbs + h1{margin-top:clamp(20px,2vw,28px)}
 .pg-lead{margin-top:clamp(22px,2.2vw,30px);max-width:33em;font:var(--t-lead);color:var(--dark)}
 .pg-vis{grid-column:9 / span 4;display:flex;flex-direction:column;align-items:center;text-align:center}
-
-/* Kontakt · úvod: velká značka P v otevřeném kruhu jako „H“ v logu (výsek vpravo, rovně useknuté konce,
+/* Úvod podstránky: velká značka (P na Kontaktu, H na Službách) v otevřeném kruhu jako „H“ v logu (výsek vpravo, rovně useknuté konce,
    síla kroužku = síla dříku písma) a věta z brandu. Kroužek se po načtení jednou dokreslí. */
 .park{display:grid;place-items:center;width:1.9em;height:1.9em;font:700 clamp(124px,11.2vw,160px)/1 var(--f-head);color:var(--ink)}
 .park-p{position:relative;display:inline-block}
@@ -135,6 +134,7 @@ button.cta{border:0;cursor:pointer}
 .js-anim .park .ring circle{animation:parkDraw 1.2s var(--ease-out) .3s both}
 @keyframes parkDraw{from{stroke-dasharray:0 113}to{stroke-dasharray:82 113}}
 .park-t{margin-top:clamp(18px,1.8vw,26px);font:var(--t-h3);letter-spacing:-.025em;color:var(--ink)}
+
 /* Kontakt · tmavý úvod (Ondra 14. 12.): Dark Neutral jako hero na homepage a závěrečná výzva, kam vedou všechna tlačítka.
    Písmo krémové, slovo „event“ v Mangu jako „Plánujete event?“ ve výzvě (Mango na Dark Neutral 4,1 : 1, jen velké písmo),
    vzor H/P krémový jako ve výzvě (za textem slabší). Hlavička je nad ním krémová a po odscrollování tmavá, stejně jako nad hero. */
@@ -280,7 +280,7 @@ input[type=number].f-in::-webkit-inner-spin-button,input[type=number].f-in::-web
 <header class="hdr">
   <div class="wrap hdr-in">
     <a class="logo" href="homepage-design.html" data-go="" aria-label="Happy Production, úvod"><svg viewBox="0 0 528.529296875 103.970703125" aria-hidden="true" focusable="false"><use href="#hp-logo"/></svg></a>
-    <nav class="nav" aria-label="Hlavní menu"><a class="dd" href="#" data-go="sluzby">Služby</a><a href="#" data-go="reference">Reference</a><a href="#" data-go="o-nas">O nás</a><a href="kontakt-design.html" data-go="kontakt" aria-current="page">Kontakt</a></nav>
+    <nav class="nav" aria-label="Hlavní menu"><a class="dd" href="sluzby-design.html" data-go="sluzby">Služby</a><a href="#" data-go="reference">Reference</a><a href="#" data-go="o-nas">O nás</a><a href="kontakt-design.html" data-go="kontakt" aria-current="page">Kontakt</a></nav>
     <a class="cta cta-sm" href="#poptavka">Chci poptat služby</a>
   </div>
 </header>
@@ -413,13 +413,13 @@ input[type=number].f-in::-webkit-inner-spin-button,input[type=number].f-in::-web
       </div>
       <div class="ftr-col">
         <h3>Pro firmy</h3>
-        <ul><li><a href="#" data-go="sluzby/firemni-eventy">Firemní eventy</a></li><li><a href="#" data-go="sluzby/konference-a-business-eventy">Konference a&nbsp;business eventy</a></li></ul>
+        <ul><li><a href="sluzby-design.html#firemni-eventy" data-go="sluzby/firemni-eventy">Firemní eventy</a></li><li><a href="sluzby-design.html#konference-a-business-eventy" data-go="sluzby/konference-a-business-eventy">Konference a&nbsp;business eventy</a></li></ul>
         <h3>Reklama a&nbsp;tisk</h3>
-        <ul><li><a href="#" data-go="sluzby/reklamni-material">Reklamní materiál</a></li></ul>
+        <ul><li><a href="sluzby-design.html#reklamni-material" data-go="sluzby/reklamni-material">Reklamní materiál</a></li></ul>
       </div>
       <div class="ftr-col">
         <h3>Pro vás osobně</h3>
-        <ul><li><a href="#" data-go="sluzby/oslavy">Oslavy</a></li><li><a href="#" data-go="sluzby/svatby">Svatby</a></li><li><a href="#" data-go="sluzby/pujcovna">Půjčovna</a></li></ul>
+        <ul><li><a href="sluzby-design.html#oslavy" data-go="sluzby/oslavy">Oslavy</a></li><li><a href="sluzby-design.html#svatby" data-go="sluzby/svatby">Svatby</a></li><li><a href="sluzby-design.html#pujcovna" data-go="sluzby/pujcovna">Půjčovna</a></li></ul>
       </div>
       <div class="ftr-col">
         <h3>Kontakt</h3>
@@ -553,6 +553,14 @@ input[type=number].f-in::-webkit-inner-spin-button,input[type=number].f-in::-web
       if (bad.length){ bad[0].focus(); return; }
       go('dekujeme', 'dekujeme-design.html');
     });
+    // Tlačítko služby (např. „Chci poptat svatbu“ na Službách) vede na #poptavka-svatby: typ se rovnou vybere
+    function pre(){
+      var m = location.hash.match(/^#poptavka-([a-z-]+)$/); if (!m) return;
+      var r = f.querySelector('input[name="typ"][value="' + m[1] + '"]');
+      if (r && !r.checked){ r.checked = true; r.dispatchEvent(new Event('change')); }
+      f.scrollIntoView();
+    }
+    pre(); window.addEventListener('hashchange', pre);
   })();
   // Šálek kávy: pára se zavlní, když šálek vjede na obrazovku, a znovu po najetí myší
   (function(){
