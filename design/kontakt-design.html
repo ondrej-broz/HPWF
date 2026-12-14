@@ -177,16 +177,7 @@ legend{padding:0}
 .js-anim .chip .rg{transition:stroke .2s}
 .js-anim .f-pod .chip{animation:chipIn .4s var(--ease-out) both;animation-delay:calc(var(--i,0) * 45ms)}
 @keyframes chipIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-/* Upřesnění na ploše v barvě skupiny (Ondra 14. 12.): Sage firmy, Blush osobně, reklamní materiál Soft Sand. Barva nese význam
-   jako na rozcestníku služeb. Popisek zůstává na krémové (Ink na Sage by měl jen 4,0 : 1), dlaždice na ploše jsou krémové s Ink. */
-.f-set + .f-pod{margin-top:22px}
-.f-pod .chips{margin-top:12px;padding:20px 22px;background:var(--pc,var(--sand))}
-.f-pod.g-b2b{--pc:var(--sage)}.f-pod.g-b2c{--pc:var(--blush)}
-.f-pod .chip{background-color:var(--cream)}
-.f-pod .chip:hover{background-image:linear-gradient(rgb(51 64 63 / .08),rgb(51 64 63 / .08))}
-.f-pod .chip:has(input:checked){background:var(--ink)}
-.js-anim .f-pod .chips{transition:background-color .3s;animation:podIn .35s var(--ease-out) both}
-@keyframes podIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* Upřesnění bez barevné plochy (Ondra 14. 12.: barva ve formuláři se mu nelíbí): druhá řada dlaždic na krémové, skupinu ukazuje spot v typu služby */
 
 /* Pole: bez rámečku kolem dokola, plocha Soft Sand a tlustá linka v Ink dole; při psaní se linka obarví Mangem */
 .f-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,2.4vw,34px) clamp(20px,2.2vw,32px);margin-top:clamp(36px,3.4vw,50px)}
@@ -542,8 +533,6 @@ input[type=number].f-in::-webkit-inner-spin-button,input[type=number].f-in::-web
         inp.type = 'radio'; inp.name = 'upresneni'; inp.value = t;
         l.appendChild(inp); l.appendChild(document.createTextNode(t)); podBox.appendChild(l);
       });
-      var chip = r.closest('.chip');
-      podSet.className = 'f-set f-pod g-' + (chip.classList.contains('b2b') ? 'b2b' : chip.classList.contains('b2c') ? 'b2c' : 'ad');
       podSet.hidden = !items.length;
       clearErr(typSet);
     }); });
