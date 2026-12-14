@@ -421,7 +421,7 @@ button.tab{background:none;border:0;cursor:pointer}.tab:hover{color:var(--cream)
   <header class="hdr">
     <div class="wrap hdr-in">
       <a class="logo" href="#" aria-label="Happy Production, úvod"><svg viewBox="0 0 528.529296875 103.970703125" aria-hidden="true" focusable="false"><use href="#hp-logo"/></svg></a>
-      <nav class="nav" aria-label="Hlavní menu"><a class="dd" href="sluzby-design.html" data-go="sluzby">Služby</a><a href="#" data-go="reference">Reference</a><a href="#" data-go="o-nas">O nás</a><a href="kontakt-design.html" data-go="kontakt">Kontakt</a></nav>
+      <nav class="nav" aria-label="Hlavní menu"><a class="dd" href="sluzby-design.html" data-go="sluzby">Služby</a><a href="#" data-go="reference">Reference</a><a href="o-nas-design.html" data-go="o-nas">O nás</a><a href="kontakt-design.html" data-go="kontakt">Kontakt</a></nav>
       <a class="cta cta-sm" href="kontakt-design.html#poptavka" data-go="kontakt">Chci poptat služby</a>
     </div>
   </header>
@@ -495,7 +495,7 @@ button.tab{background:none;border:0;cursor:pointer}.tab:hover{color:var(--cream)
         <h2 id="about-h">Jsme<br><span class="nw">Happy Production.</span></h2>
         <p class="about-sub">Eventová agentura, která dělá věci s&nbsp;radostí.</p>
         <p class="about-story">Happy Production vznikla v&nbsp;roce 2018 s&nbsp;jednoduchou myšlenkou: organizovat eventy tak, aby na ně lidé rádi vzpomínali. Jsme tým lidí, které jejich práce baví.</p>
-        <a class="lnk" href="#" data-go="o-nas">Poznejte nás <span>→</span></a>
+        <a class="lnk" href="o-nas-design.html" data-go="o-nas">Poznejte nás <span>→</span></a>
       </div>
       <div class="about-photo"><div class="slides" aria-roledescription="prezentace fotek"><div class="on" role="img" aria-label="Místo pro fotku týmu 1"><span>Fotka týmu 1 / 3</span></div><div role="img" aria-label="Místo pro fotku týmu 2"><span>Fotka týmu 2 / 3</span></div><div role="img" aria-label="Místo pro fotku týmu 3"><span>Fotka týmu 3 / 3</span></div></div><div class="dots"><button type="button" aria-label="Fotka 1" class="on" aria-current="true"></button><button type="button" aria-label="Fotka 2"></button><button type="button" aria-label="Fotka 3"></button></div></div>
     </div>
@@ -580,7 +580,7 @@ button.tab{background:none;border:0;cursor:pointer}.tab:hover{color:var(--cream)
   var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   $$('a[href="#"]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); }); });
   // Odkazy mezi stránkami (14. 12.): data-go = stránka wireframu. Ve wireframu (design je v rámu) přepne stránku wireframu,
-  // ať adresa i přepínač Wireframe | Design sedí (stránky bez designu se ukážou jako wireframe). Samostatně vedou odkazy na Kontakt a Služby.
+  // ať adresa i přepínač Wireframe | Design sedí (stránky bez designu se ukážou jako wireframe). Samostatně vedou odkazy na Kontakt, Služby a O nás.
   var framed = window.parent !== window;
   $$('a[data-go]').forEach(function(a){ a.addEventListener('click', function(e){
     if (!framed) return;

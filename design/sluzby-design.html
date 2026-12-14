@@ -291,7 +291,7 @@ button.cta{border:0;cursor:pointer}
 <header class="hdr">
   <div class="wrap hdr-in">
     <a class="logo" href="homepage-design.html" data-go="" aria-label="Happy Production, úvod"><svg viewBox="0 0 528.529296875 103.970703125" aria-hidden="true" focusable="false"><use href="#hp-logo"/></svg></a>
-    <nav class="nav" aria-label="Hlavní menu"><a class="dd" href="sluzby-design.html" data-go="sluzby" aria-current="page">Služby</a><a href="#" data-go="reference">Reference</a><a href="#" data-go="o-nas">O nás</a><a href="kontakt-design.html" data-go="kontakt">Kontakt</a></nav>
+    <nav class="nav" aria-label="Hlavní menu"><a class="dd" href="sluzby-design.html" data-go="sluzby" aria-current="page">Služby</a><a href="#" data-go="reference">Reference</a><a href="o-nas-design.html" data-go="o-nas">O nás</a><a href="kontakt-design.html" data-go="kontakt">Kontakt</a></nav>
     <a class="cta cta-sm" href="kontakt-design.html#poptavka" data-go="kontakt">Chci poptat služby</a>
   </div>
 </header>
@@ -497,8 +497,9 @@ button.cta{border:0;cursor:pointer}
   function buildPat(){
     var sec = document.querySelector('.pg-intro'), pat = sec.querySelector('.pg-pat'), vis = sec.querySelector('[data-hole]');
     pat.textContent = '';
-    var pr = pat.getBoundingClientRect(), W = pr.width, H = pr.height, vr = vis.getBoundingClientRect(), BASE = 96, SZ = 58;
-    var hx = vr.left - pr.left + vr.width / 2, hy = vr.top - pr.top + vr.height / 2, hr = Math.max(vr.width, vr.height) / 2;
+    var pr = pat.getBoundingClientRect(), W = pr.width, H = pr.height, BASE = 96, SZ = 58, hx, hy, hr;
+    if (vis){ var vr = vis.getBoundingClientRect(); hx = vr.left - pr.left + vr.width / 2; hy = vr.top - pr.top + vr.height / 2; hr = Math.max(vr.width, vr.height) / 2; }
+    else { var gr = sec.querySelector('.pg-grid').getBoundingClientRect(); hx = gr.right - pr.left - gr.width / 6; hy = gr.top - pr.top + gr.height / 2; hr = -1e4; }   // O nás: úvod bez obrazu
     var avoid = $$('[data-avoid]', sec).map(function(e){ var r = e.getBoundingClientRect(); return {l: r.left - pr.left - 24, r: r.right - pr.left + 24, t: r.top - pr.top - 24, b: r.bottom - pr.top + 24}; });
     var n = Math.max(0, Math.round(hy / BASE - .5)), CELL = hy / (n + .5);
     var ox = ((hx % CELL) + CELL) % CELL, oy = CELL / 2;
