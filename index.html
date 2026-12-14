@@ -1718,7 +1718,7 @@ pre.tree{font:13.5px/1.6 var(--f-mono);background:var(--block);border-radius:12p
 
   // Přepínač Wireframe / Design (Ondra 13. 11.). Design je pro homepage, Kontakt, Děkujeme a Služby (14. 12.), jinde je tlačítko Design zašedlé.
   // Volba se pamatuje (v adrese ?v=design, ať jde poslat odkaz rovnou na design, a v prohlížeči). Bez volby se homepage otevře v designu.
-  var DESIGN_SRC = 'design/homepage-design.html?v=e71dc2b2', DESIGN_PAGES = {home: DESIGN_SRC, kontakt: 'design/kontakt-design.html?v=10dd0b92', dekujeme: 'design/dekujeme-design.html?v=fd4a5a01', sluzby: 'design/sluzby-design.html?v=10ee96ed'};
+  var DESIGN_SRC = 'design/homepage-design.html?v=e71dc2b2', DESIGN_PAGES = {home: DESIGN_SRC, kontakt: 'design/kontakt-design.html?v=10dd0b92', dekujeme: 'design/dekujeme-design.html?v=fd4a5a01', sluzby: 'design/sluzby-design.html?v=49fcb8df'};
   var DESIGN_NAMES = {home: 'Homepage', kontakt: 'Kontakt', dekujeme: 'Děkujeme', sluzby: 'Služby'}, nextAnchor = '';
   var modeBtns = $$('.js-mode button'), frame = $('#designFrame'), wantDesign = true;
   try { var saved = localStorage.getItem('hp-view'); if (saved) wantDesign = saved === 'design'; } catch (e) {}
